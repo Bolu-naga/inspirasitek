@@ -124,7 +124,7 @@
         <div class="max-w-[1400px] mx-auto px-6 sm:px-12 flex justify-between items-center">
             <a href="index.html" class="flex items-center relative z-50 -ml-2 md:-ml-6">
                 <!-- Logo transisi warna otomatis oleh JS -->
-                <img id="nav-logo" src="logo_inspirasitek.png" alt="Inspirasitek Logo" class="h-8 md:h-10 w-auto object-contain transition-all duration-500 drop-shadow-md" style="filter: brightness(0) invert(1);">
+                <img id="nav-logo" src="assets/logo_inspirasitek.png" alt="Inspirasitek Logo" class="h-100 md:h-100 w-auto object-contain transition-all duration-500 drop-shadow-md" style="filter: brightness(0) invert(1);">
             </a>
             <!-- Desktop Menu -->
             <div class="hidden md:flex space-x-10 items-center">
@@ -162,7 +162,7 @@
                 <div class="carousel-text">
                     <span class="block font-heading text-xs md:text-sm uppercase tracking-[0.3em] text-brandSage mb-4">Highlight Project 01</span>
                     <h2 class="text-5xl sm:text-6xl md:text-8xl font-heading font-light uppercase text-white tracking-wide leading-none mb-2">
-                        Nusa Dua <span class="font-medium text-brandCream">Estate.</span>
+                        CT's <span class="font-medium text-brandCream">Home.</span>
                     </h2>
                     <p class="text-white/80 text-sm md:text-base tracking-widest uppercase mt-4">Nusa Dua, Bali | Residential Luxury</p>
                 </div>
@@ -265,55 +265,107 @@
             </div>
         </div>
 
-        <!-- SMART ZIG-ZAG PORTFOLIO GRID -->
-        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-y-20 md:gap-y-32 md:gap-x-12 lg:gap-x-20 items-center mt-12">
-            <!-- Generate 16 Projects via Script -->
-            <script>
-                const projectsData = [
-                    { title: "Nusa Dua Estate", cat: "residential", loc: "Nusa Dua", img: "assets/ct_home/CT_1.png" },
-                    { title: "The Canopy", cat: "hospitality", loc: "Jimbaran", img: "assets/ct_home/CT_2.png" },
-                    { title: "Grand Pavilion", cat: "commercial", loc: "Uluwatu", img: "assets/ct_home/CT_3.png" },
-                    { title: "Villa Kamala", cat: "residential", loc: "Seminyak", img: "assets/portfolio_1.jpg" },
-                    { title: "Breeze Loft", cat: "commercial", loc: "Canggu", img: "assets/portfolio_3.jpg" },
-                    { title: "Suara Retreat", cat: "ongoing", loc: "Ubud", img: "assets/portfolio_2.jpg" },
-                    { title: "The Cliff", cat: "residential", loc: "Uluwatu", img: "" },
-                    { title: "Niyata Res.", cat: "residential", loc: "Pererenan", img: "" },
-                    { title: "Lumina Pavilion", cat: "commercial", loc: "Sanur", img: "" },
-                    { title: "Project Sepuluh", cat: "ongoing", loc: "Denpasar", img: "" },
-                    { title: "Project Sebelas", cat: "residential", loc: "Canggu", img: "" },
-                    { title: "Project Dua Belas", cat: "commercial", loc: "Kuta", img: "" },
-                    { title: "Project Tiga Belas", cat: "residential", loc: "Ubud", img: "" },
-                    { title: "Project Empat Belas", cat: "ongoing", loc: "Tabanan", img: "" },
-                    { title: "Project Lima Belas", cat: "commercial", loc: "Seminyak", img: "" },
-                    { title: "Project Enam Belas", cat: "residential", loc: "Uluwatu", img: "" }
-                ];
+<!-- SMART ZIG-ZAG PORTFOLIO GRID (HTML MURNI) -->
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-y-20 md:gap-y-16 md:gap-x-12 lg:gap-x-20 items-start mt-12">            
+            <!-- PROJECT 1 -->
+            <div class="project-item w-full" data-category="residential">
+                <a href="CT_Home.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
+                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
+                    <img src="assets/ct_home/CT_1.png" alt="Nusa Dua Estate" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
+                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">CT's Home</h3>
+                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Nusa Dua | Residential</p>
+                    </div>
+                </a>
+                <div class="md:hidden mt-5 ascend-right">
+                    <h3 class="font-heading text-2xl text-brandBrown uppercase">Nusa Dua Estate</h3>
+                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Nusa Dua | Residential</p>
+                </div>
+            </div>
 
-                projectsData.forEach((p, index) => {
-                    const imgTag = p.img ? `<img src="${p.img}" alt="${p.title}" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">` 
-                                         : `<img src="" alt="${p.title}" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10 opacity-0">`;
-                    
-                    document.write(`
-                        <div class="project-item w-full" data-category="${p.cat}">
-                            <!-- Square Wipe diterapkan di sini -->
-                            <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
-                                <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
-                                ${imgTag}
-                                <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                                    <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">${p.title}</h3>
-                                    <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">${p.loc} | ${p.cat}</p>
-                                </div>
-                            </a>
-                            <!-- Teks bawah dengan animasi Ascend -->
-                            <div class="md:hidden mt-5 ascend-right">
-                                <h3 class="font-heading text-2xl text-brandBrown uppercase">${p.title}</h3>
-                                <p class="text-brandSage text-xs tracking-widest uppercase mt-1">${p.loc} | ${p.cat}</p>
-                            </div>
-                        </div>
-                    `);
-                });
-            </script>
+            <!-- PROJECT 2 -->
+            <div class="project-item w-full" data-category="commercial">
+                <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
+                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
+                    <img src="assets/ct_home/CT_2.png" alt="The Canopy" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
+                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">The Canopy</h3>
+                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Jimbaran | Commercial</p>
+                    </div>
+                </a>
+                <div class="md:hidden mt-5 ascend-right">
+                    <h3 class="font-heading text-2xl text-brandBrown uppercase">The Canopy</h3>
+                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Jimbaran | Commercial</p>
+                </div>
+            </div>
+
+            <!-- PROJECT 3 -->
+            <div class="project-item w-full" data-category="commercial">
+                <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
+                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
+                    <img src="assets/ct_home/CT_3.png" alt="Grand Pavilion" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
+                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">Grand Pavilion</h3>
+                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Uluwatu | Commercial</p>
+                    </div>
+                </a>
+                <div class="md:hidden mt-5 ascend-right">
+                    <h3 class="font-heading text-2xl text-brandBrown uppercase">Grand Pavilion</h3>
+                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Uluwatu | Commercial</p>
+                </div>
+            </div>
+
+            <!-- PROJECT 4 -->
+            <div class="project-item w-full" data-category="residential">
+                <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
+                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
+                    <img src="assets/portfolio_1.jpg" alt="Villa Kamala" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
+                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">Villa Kamala</h3>
+                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Seminyak | Residential</p>
+                    </div>
+                </a>
+                <div class="md:hidden mt-5 ascend-right">
+                    <h3 class="font-heading text-2xl text-brandBrown uppercase">Villa Kamala</h3>
+                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Seminyak | Residential</p>
+                </div>
+            </div>
+
+            <!-- PROJECT 5 -->
+            <div class="project-item w-full" data-category="commercial">
+                <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
+                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
+                    <img src="assets/portfolio_3.jpg" alt="Breeze Loft" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
+                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">Breeze Loft</h3>
+                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Canggu | Commercial</p>
+                    </div>
+                </a>
+                <div class="md:hidden mt-5 ascend-right">
+                    <h3 class="font-heading text-2xl text-brandBrown uppercase">Breeze Loft</h3>
+                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Canggu | Commercial</p>
+                </div>
+            </div>
+
+            <!-- PROJECT 6 -->
+            <div class="project-item w-full" data-category="ongoing">
+                <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
+                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
+                    <!-- Jika gambar kosong, opacity-0 dan biarkan class placeholder bekerja -->
+                    <img src="assets/portfolio_2.jpg" alt="Suara Retreat" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
+                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">Suara Retreat</h3>
+                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Ubud | Ongoing</p>
+                    </div>
+                </a>
+                <div class="md:hidden mt-5 ascend-right">
+                    <h3 class="font-heading text-2xl text-brandBrown uppercase">Suara Retreat</h3>
+                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Ubud | Ongoing</p>
+                </div>
+            </div>
+
         </div>
-        
+
         <!-- Load More Button -->
         <div class="flex justify-center mt-24 md:mt-32 border-t border-brandBrown/20 pt-16 pb-32">
             <button id="load-more-btn" class="inline-flex items-center gap-3 px-10 py-4 bg-brandBrown text-brandCream font-medium text-xs tracking-[0.2em] uppercase hover:bg-brandSage hover:text-white transition-colors duration-300 rounded-full shadow-lg">
@@ -433,33 +485,55 @@
         }, { rootMargin: '-10% 0px -85% 0px' }); 
         document.querySelectorAll('section, header, footer').forEach(sec => { if (sec.hasAttribute('data-theme')) themeObserver.observe(sec); });
 
-        // 5. Scroll Animations (Square Wipe & Ascend)
+// 5. Scroll Animations (Wipe & Ascend) dengan Efek STAGGER (Satu per satu)
+        let animDelayCounter = 0;
+        let animDelayTimer = null;
+
         const animObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    // Tambahan: Jangan unobserve wipe agar animasi bisa ter-trigger dari filter logic
+                    // Memberikan jeda 150ms antar elemen yang masuk layar bersamaan
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, animDelayCounter * 150); 
+                    
+                    animDelayCounter++;
+                    observer.unobserve(entry.target);
+                    
+                    // Reset antrean jika tidak ada elemen baru dalam 300ms
+                    clearTimeout(animDelayTimer);
+                    animDelayTimer = setTimeout(() => {
+                        animDelayCounter = 0;
+                    }, 300);
                 }
             });
-        }, { root: null, rootMargin: '0px', threshold: 0.1 });
+        }, { root: null, rootMargin: '0px 0px -10% 0px', threshold: 0 }); // -10% agar animasi tertrigger sedikit di atas batas bawah layar
         
-        document.querySelectorAll('.ascend-right, .ascend-left, .square-wipe').forEach(el => animObserver.observe(el));
+        // Daftarkan elemen statis di luar hero dan portfolio
+        document.querySelectorAll('.ascend-right, .ascend-left, .square-wipe').forEach(el => {
+            if (!el.closest('#highlight-hero') && !el.closest('.project-item')) animObserver.observe(el);
+        });
 
-        // 6. SMART PORTFOLIO FILTER & LOAD MORE LOGIC (Dengan Square Wipe Trigger)
+        // 6. SMART PORTFOLIO FILTER & LOAD MORE LOGIC (Scroll-Triggered)
         const projectItems = Array.from(document.querySelectorAll('.project-item'));
         const filterBtns = document.querySelectorAll('.filter-btn');
         const loadMoreBtn = document.getElementById('load-more-btn');
         
         let currentFilter = 'all';
-        let itemsToShow = 6; 
-        const itemsToLoad = 6; 
+        let itemsToShow = 4; // Menampilkan 4 awal
+        const itemsToLoad = 2; // Menambah 2 per klik Load More
 
-        function renderProjects() {
+function renderProjects() {
             const filtered = projectItems.filter(item => currentFilter === 'all' || item.getAttribute('data-category') === currentFilter);
 
+            // Sembunyikan semua container proyek terlebih dahulu
             projectItems.forEach(item => {
                 item.style.display = 'none';
-                item.querySelector('.square-wipe').classList.remove('active'); // Reset wipe
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                
+                // Bersihkan margin setiap kali difilter agar tidak error
+                item.classList.remove('md:mt-32', 'md:mt-0'); 
             });
 
             let visibleCount = 0;
@@ -468,22 +542,36 @@
                     item.style.display = 'block';
                     
                     const card = item.querySelector('.project-card');
-                    card.classList.remove('aspect-[4/3]', 'aspect-square');
                     
-                    // Logic Zig-Zag
-                    if (index % 4 === 0 || index % 4 === 3) {
-                        card.classList.add('aspect-[4/3]');
+                    // 1. Buat SEMUA proyek memiliki ukuran yang SAMA (Persegi)
+                    card.classList.remove('aspect-[4/3]', 'aspect-[2/3]', 'aspect-[4/5]');
+                    card.classList.add('aspect-square'); // (Bisa diganti 'aspect-[4/5]' jika ingin sedikit lebih tinggi/potret)
+
+                    // 2. Logic Layout Jajar Genjang (Staggered Offset)
+                    if (index % 2 !== 0) {
+                        // Jika index ganjil (artinya dia ada di Kolom Kanan pada layar desktop), dorong ke bawah
+                        item.classList.add('md:mt-32');
                     } else {
-                        card.classList.add('aspect-square');
+                        // Jika index genap (artinya Kolom Kiri), biarkan di atas
+                        item.classList.add('md:mt-0');
                     }
 
-                    // Tunda animasi wipe sedikit demi efek cascading
-                    setTimeout(() => {
-                        item.querySelector('.square-wipe').classList.add('active');
-                        // Triger animasi teks mobile jika ada
-                        const mobileText = item.querySelector('.ascend-right');
-                        if(mobileText) mobileText.classList.add('active');
-                    }, 100 * index);
+                    // SERAHKAN ANIMASI KEPADA SISTEM SCROLL
+                    const wipeEl = item.querySelector('.square-wipe');
+                    const textEl = item.querySelector('.ascend-right');
+                    
+                    if (wipeEl) {
+                        wipeEl.classList.remove('active'); 
+                        animObserver.observe(wipeEl); 
+                    }
+                    if (textEl) {
+                        textEl.classList.remove('active'); 
+                        animObserver.observe(textEl);
+                    }
+
+                    item.style.transition = 'all 0.4s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
                     
                     visibleCount++;
                 }
@@ -504,7 +592,7 @@
                 btn.classList.add('text-brandBrown', 'border-b-2', 'border-brandBrown', 'pb-4', '-mb-[17px]');
 
                 currentFilter = btn.getAttribute('data-filter');
-                itemsToShow = 6;
+                itemsToShow = 4; // Reset kembali ke 4 item setiap pindah kategori
                 renderProjects();
                 lenis.scrollTo('#portfolio-filters', { offset: -100, duration: 1 });
             });
@@ -517,7 +605,6 @@
         });
 
         window.addEventListener('DOMContentLoaded', () => { renderProjects(); });
-
         // Mobile Menu Button Function
         document.getElementById('mobile-menu-btn').addEventListener('click', function() {
             const mobileMenu = document.getElementById('mobile-menu');
