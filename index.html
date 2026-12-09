@@ -1,538 +1,667 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inspirasitek | Architectural Studio & Living</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Lenis Smooth Scroll -->
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
-    
-    <!-- Tailwind Custom Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        heading: ['"Aristotelica Pro Condensed"', 'Oswald', 'sans-serif'],
-                        body: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brandBrown: '#4A2C11', 
-                        brandCream: '#F1E9D7', 
-                        brandSage: '#A8A375',  
-                        brandDark: '#333333' 
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspirasitek | Architectural Studio &amp; Living — Bali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            travertine: '#F5EFE4',
+            linen: '#EBE2D2',
+            obsidian: '#171614',
+            charcoal: '#22201D',
+            teak: '#2C1A0E',
+            umber: '#4A2C11',
+            sage: '#7D7A52',
+            brass: '#A16207',
+            mutedLight: '#6B5A4C',
+            mutedDark: '#A89F91',
+            hairlineLight: '#D8CEC0',
+            hairlineDark: '#33302B',
+          }
         }
-    </script>
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: auto; }
+    body { background: #F5EFE4; color: #2C1A0E; }
 
+    /* Architectural subtle blueprint grid on dark obsidian splash panels */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(rgba(245, 239, 228, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 239, 228, 0.04) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    /* Subtle gallery print film grain */
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    @keyframes scrollPulse {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+    .scroll-cue-line { animation: scrollPulse 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+    /* Strictly hidden before scrolling into view */
+    [data-glide-up],
+    [data-curtain-reveal],
+    [data-stagger-item],
+    .service-scroll-card {
+      opacity: 0;
+    }
+
+    /* Completely transparent, borderless Smart Navbar */
+    #smart-navbar {
+      background: transparent !important;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #smart-navbar.nav-hidden { transform: translateY(-100%); }
+    #nav-logo { transition: filter 0.45s ease, transform 0.4s ease; }
+    .nav-adaptive { transition: color 0.4s ease; }
+
+    /* Editorial link underline */
+    .editorial-link { position: relative; }
+    .editorial-link::after {
+      content: ""; position: absolute; left: 0; bottom: -5px; width: 100%; height: 1px;
+      background: currentColor; transform: scaleX(0); transform-origin: right;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editorial-link:hover::after, .editorial-link.active::after {
+      transform: scaleX(1); transform-origin: left;
+    }
+
+    /* Hero crossfade slides */
+    .hero-bg-slide {
+      position: absolute; inset: 0; opacity: 0; transform: scale(1.06);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 6.5s ease-out;
+    }
+    .hero-bg-slide.active { opacity: 1; transform: scale(1); }
+
+    /* Portfolio hover */
+    .work-card img { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .work-card:hover img { transform: scale(1.045); }
+
+    /* Scroll-Driven Services active glow */
+    .service-scroll-card {
+      transition: border-color 0.5s ease, background-color 0.5s ease;
+    }
+    .service-scroll-card.is-active {
+      border-color: rgba(161, 98, 7, 0.65);
+      background-color: rgba(34, 32, 29, 0.55);
+    }
+    .service-scroll-card.is-active .service-num {
+      color: #A16207;
+    }
+  </style>
+  <noscript>
     <style>
-        /* ================= ANIMASI OPENING (SPLIT REVEAL) ================= */
-        #preloader {
-            position: fixed; inset: 0; z-index: 9999; display: flex; pointer-events: none;
-        }
-        .split-panel {
-            flex: 1; background-color: #F1E9D7; height: 100vh;
-            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
-        }
-        .preloader-logo {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            transition: opacity 0.4s ease, transform 0.8s ease; z-index: 10000;
-        }
-        body.loaded .split-panel.left { transform: translateX(-100%); }
-        body.loaded .split-panel.right { transform: translateX(100%); }
-        body.loaded .preloader-logo { opacity: 0; transform: translate(-50%, -60%); }
-
-        /* ================= TEKSTUR ARSITEKTUR ================= */
-        .arch-pattern { position: relative; }
-        .arch-pattern::before {
-            content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-            background-image: 
-                linear-gradient(currentColor 1px, transparent 1px),
-                linear-gradient(90deg, currentColor 1px, transparent 1px),
-                radial-gradient(currentColor 1px, transparent 1px);
-            background-size: 100px 100px, 100px 100px, 20px 20px;
-            background-position: -1px -1px, -1px -1px, -1px -1px;
-            opacity: 0.05; 
-        }
-        .arch-pattern.dark-pattern::before { opacity: 0.03; }
-        .arch-pattern > * { position: relative; z-index: 1; }
-
-        /* ================= CAROUSEL & ANIMASI ================= */
-        .carousel-slide {
-            position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 1.2s ease; z-index: 0;
-        }
-        .carousel-slide.active { opacity: 1; pointer-events: auto; }
-        .carousel-img {
-            width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); transition: transform 6s ease-out;
-        }
-        .carousel-slide.active .carousel-img { transform: scale(1); }
-
-        /* Ascend Animations */
-        .ascend-right { opacity: 0; transform: translate(-40px, 40px); transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
-        .ascend-right.active { opacity: 1; transform: translate(0, 0); }
-        .ascend-left { opacity: 0; transform: translate(40px, 40px); transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
-        .ascend-left.active { opacity: 1; transform: translate(0, 0); }
-        .ascend-up { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
-        .ascend-up.active { opacity: 1; transform: translateY(0); }
-
-        /* Square Wipe */
-        .square-wipe { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1); }
-        .square-wipe.active { clip-path: inset(0 0 0 0); }
-
-        /* Navbar & Utilities */
-        #navbar { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); background-color: transparent !important; }
-        .nav-hidden { transform: translateY(-100%); }
-        .nav-link { transition: color 0.4s ease; }
-        .portfolio-item:hover .portfolio-img { transform: scale(1.05); transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-        .portfolio-img { transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+      #split-preloader { display: none !important; }
+      [data-glide-up], [data-curtain-reveal], [data-stagger-item], .service-scroll-card { opacity: 1 !important; }
     </style>
+  </noscript>
 </head>
-<body class="font-body text-brandBrown bg-brandCream antialiased overflow-x-hidden">
+<body class="font-sans antialiased bg-travertine text-teak overflow-x-clip selection:bg-brass selection:text-travertine">
 
-    <!-- PRELOADER (SPLIT REVEAL) -->
-    <div id="preloader">
-        <div class="split-panel left"></div>
-        <div class="split-panel right"></div>
-        <div class="preloader-logo text-center">
-            <h1 class="font-heading text-5xl font-medium tracking-widest text-brandBrown uppercase">INSPIRASITEK</h1>
+  <!-- SUBTLE TACTILE FILM GRAIN OVERLAY -->
+  <div aria-hidden="true" class="film-grain pointer-events-none fixed inset-0 z-[80] opacity-[0.028]"></div>
+
+  <!-- DEEP OBSIDIAN SPLIT-REVEAL ARCHITECTURAL SPLASH SCREEN -->
+  <div id="split-preloader" class="fixed inset-0 z-[100] flex pointer-events-auto overflow-hidden">
+    <div class="split-panel-left flex-1 h-full bg-obsidian blueprint-grid border-r border-travertine/10"></div>
+    <div class="split-panel-right flex-1 h-full bg-obsidian blueprint-grid"></div>
+    <div class="preloader-center absolute inset-0 flex flex-col items-center justify-center z-10 px-6">
+      <div class="preloader-logo-wrap opacity-0 translate-y-4 flex flex-col items-center">
+        <img src="assets/logo_inspirasitek.png" alt="Inspirasitek" class="h-16 md:h-20 w-auto object-contain mb-5" style="filter: brightness(0) invert(1);" />
+        <p class="font-display text-3xl sm:text-4xl tracking-[0.36em] text-travertine font-light uppercase">
+          INSPIRASITEK
+        </p>
+        <div class="w-56 h-[1px] bg-travertine/15 mt-6 overflow-hidden">
+          <div class="preloader-progress w-full h-full bg-brass origin-left scale-x-0"></div>
         </div>
+        <div class="w-56 flex items-center justify-between mt-3 text-[10px] uppercase tracking-[0.28em] text-mutedDark font-medium">
+          <span>BALI ARCHITECTURE</span>
+          <span id="preloader-counter" class="font-mono text-travertine">00%</span>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- SMART NAVBAR -->
-    <nav id="navbar" class="fixed w-full z-50 top-0 py-6 md:py-8 transition-transform duration-500">
-        <div class="max-w-[1400px] mx-auto px-6 sm:px-12 flex justify-between items-center">
-            <a href="index.html" class="flex items-center relative z-50 -ml-2 md:-ml-6">
-                <img id="nav-logo" src="assets/logo_inspirasitek.png" alt="Inspirasitek Logo" class="h-100 md:h-100 w-100 object-contain transition-all duration-500 drop-shadow-md" style="filter: brightness(0) invert(1);">
+  <!-- PAGE TRANSITION CURTAIN -->
+  <div id="page-transition-curtain" class="fixed inset-0 z-[95] bg-obsidian pointer-events-none" style="clip-path: inset(100% 0% 0% 0%);"></div>
+
+  <!-- TRANSPARENT MINIMALIST SMART NAVBAR (NO BACKGROUND, ENLARGED LOGO) -->
+  <nav id="smart-navbar" class="fixed top-0 left-0 right-0 z-50 py-5 md:py-7">
+    <div class="max-w-[1380px] mx-auto px-6 md:px-12 flex items-center justify-between">
+      <a href="index.html" aria-label="Inspirasitek Home" class="flex items-center focus:outline-none">
+        <img id="nav-logo" src="assets/logo_inspirasitek.png" alt="Inspirasitek Logo" class="h-14 sm:h-16 md:h-20 w-auto object-contain drop-shadow-sm hover:scale-105" style="filter: brightness(0) invert(1);" />
+      </a>
+
+      <div class="hidden md:flex items-center gap-11">
+        <a href="index.html" class="nav-adaptive editorial-link active text-xs font-medium uppercase tracking-[0.24em] text-travertine">Home</a>
+        <a href="#philosophy" class="nav-adaptive editorial-link text-xs font-medium uppercase tracking-[0.24em] text-travertine">Philosophy</a>
+        <a href="projects.html" class="nav-adaptive editorial-link text-xs font-medium uppercase tracking-[0.24em] text-travertine">Works</a>
+        <a href="#services" class="nav-adaptive editorial-link text-xs font-medium uppercase tracking-[0.24em] text-travertine">Services</a>
+        <a href="#contact" class="nav-adaptive editorial-link text-xs font-medium uppercase tracking-[0.24em] text-travertine">Contact</a>
+      </div>
+
+      <button id="mobile-menu-toggle" aria-label="Open menu" class="md:hidden w-12 h-12 rounded-full border border-travertine/30 flex items-center justify-center text-travertine">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[60] bg-obsidian/98 backdrop-blur-lg flex flex-col justify-between p-8 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="flex items-center justify-between">
+      <img src="assets/logo_inspirasitek.png" alt="Inspirasitek" class="h-14 w-auto object-contain" style="filter: brightness(0) invert(1);" />
+      <button id="mobile-menu-close" aria-label="Close menu" class="w-12 h-12 rounded-full border border-hairlineDark text-travertine flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex flex-col gap-6">
+      <a href="index.html" class="font-display text-5xl text-travertine font-light">Home</a>
+      <a href="#philosophy" class="font-display text-5xl text-travertine/80 font-light">Philosophy</a>
+      <a href="projects.html" class="font-display text-5xl text-travertine/80 font-light">Our Works</a>
+      <a href="#services" class="font-display text-5xl text-travertine/80 font-light">Services</a>
+      <a href="#contact" class="font-display text-5xl text-brass italic font-light">Start a Project ↗</a>
+    </div>
+    <p class="text-xs uppercase tracking-[0.22em] text-mutedDark">Seminyak, Bali • +62 812 3456 7890</p>
+  </div>
+
+  <!-- HERO: FULL-BLEED APERTURE FRAME -->
+  <header id="hero" data-theme="dark" class="relative w-full min-h-[780px] h-screen bg-obsidian text-travertine flex flex-col justify-end overflow-hidden">
+    <div class="hero-bg-slide active" data-slide="0">
+      <img src="assets/ct_home/CT_1.png" alt="CT's Home Seminyak" data-parallax-img class="w-full h-full object-cover" />
+    </div>
+    <div class="hero-bg-slide" data-slide="1">
+      <img src="assets/ct_home/CT_2.png" alt="Suara Retreat Ubud" data-parallax-img class="w-full h-full object-cover" />
+    </div>
+    <div class="hero-bg-slide" data-slide="2">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920" alt="The Cliff Uluwatu" data-parallax-img class="w-full h-full object-cover" />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/60 via-obsidian/15 to-obsidian/88 z-10"></div>
+
+    <div class="relative z-20 max-w-[1380px] mx-auto w-full px-6 md:px-12 pb-12 md:pb-16 pt-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+        <div class="lg:col-span-8">
+          <div class="hero-fade flex items-center gap-4 mb-5">
+            <span class="w-10 h-[1px] bg-brass"></span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.3em] text-linen">ARCHITECTURAL STUDIO &amp; LIVING • BALI</span>
+          </div>
+          <h1 class="font-display text-5xl sm:text-7xl lg:text-[88px] font-light leading-[0.98] tracking-tight text-travertine">
+            <span class="block overflow-hidden"><span class="hero-line-inner block">Quiet Luxury,</span></span>
+            <span class="block overflow-hidden"><span class="hero-line-inner block">Shaped by <span class="italic text-linen">Bali's Light.</span></span></span>
+          </h1>
+          <div class="hero-fade mt-8 flex flex-wrap items-center gap-6 text-xs text-mutedDark tracking-[0.2em] uppercase">
+            <span>8.6897° S, 115.1684° E</span>
+            <span class="w-1 h-1 rounded-full bg-brass"></span>
+            <span id="bali-live-time" class="text-linen">BALI, INDONESIA</span>
+            <span class="w-1 h-1 rounded-full bg-brass"></span>
+            <span>RESIDENTIAL • HOSPITALITY • DESIGN &amp; BUILD</span>
+          </div>
+        </div>
+
+        <!-- Floating Featured Project Switcher -->
+        <div class="hero-fade lg:col-span-4">
+          <div class="bg-obsidian/80 backdrop-blur-md border border-travertine/15 rounded-2xl p-5 flex items-center justify-between gap-4">
+            <a id="hero-card-link" href="CT_Home.html" class="flex items-center gap-4 group">
+              <img id="hero-card-thumb" src="assets/ct_home/CT_2.png" alt="Featured Preview" class="w-16 h-16 rounded-lg object-cover shrink-0 transition-transform duration-500 group-hover:scale-105" />
+              <div>
+                <p id="hero-card-index" class="text-[10px] font-semibold uppercase tracking-[0.25em] text-sage">FEATURED 01 / 03</p>
+                <p id="hero-card-title" class="font-display text-2xl text-travertine leading-tight mt-0.5 group-hover:text-linen transition-colors">CT's Home</p>
+                <p id="hero-card-meta" class="text-[11px] text-mutedDark mt-0.5">Seminyak, Bali • 2026</p>
+              </div>
             </a>
-            <div class="hidden md:flex space-x-10 items-center">
-                <a href="#hero" class="nav-link text-sm font-medium uppercase tracking-widest text-white hover:underline underline-offset-8 drop-shadow-md">Home</a>
-                <a href="#about" class="nav-link text-sm font-medium uppercase tracking-widest text-white hover:underline underline-offset-8 drop-shadow-md">About</a>
-                <a href="#portfolio" class="nav-link text-sm font-medium uppercase tracking-widest text-white hover:underline underline-offset-8 drop-shadow-md">Works</a>
-                <a href="#services" class="nav-link text-sm font-medium uppercase tracking-widest text-white hover:underline underline-offset-8 drop-shadow-md">Services</a>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="hero-prev" aria-label="Previous project" class="w-11 h-11 rounded-full border border-travertine/25 hover:border-brass hover:bg-brass transition-colors flex items-center justify-center text-travertine cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button id="hero-next" aria-label="Next project" class="w-11 h-11 rounded-full border border-travertine/25 hover:border-brass hover:bg-brass transition-colors flex items-center justify-center text-travertine cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
             </div>
-            <button id="mobile-menu-btn" class="md:hidden text-white transition-colors duration-500 focus:outline-none relative z-50 drop-shadow-md">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-            </button>
+          </div>
         </div>
-    </nav>
+      </div>
 
-    <!-- MOBILE MENU OVERLAY -->
-    <div id="mobile-menu" class="fixed inset-0 bg-brandDark/95 backdrop-blur-md z-40 flex flex-col justify-center items-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="flex flex-col space-y-8 text-center">
-            <a href="#hero" class="mobile-nav-link font-heading text-4xl uppercase tracking-widest text-white hover:text-brandSage transition-colors">Home</a>
-            <a href="#about" class="mobile-nav-link font-heading text-4xl uppercase tracking-widest text-white hover:text-brandSage transition-colors">About</a>
-            <a href="#portfolio" class="mobile-nav-link font-heading text-4xl uppercase tracking-widest text-white hover:text-brandSage transition-colors">Works</a>
-            <a href="#services" class="mobile-nav-link font-heading text-4xl uppercase tracking-widest text-white hover:text-brandSage transition-colors">Services</a>
+      <!-- Minimal Architectural Scroll Cue -->
+      <div class="hero-fade hidden lg:flex items-center gap-3 mt-10 text-[10px] uppercase tracking-[0.3em] text-mutedDark">
+        <div class="w-[1px] h-8 bg-travertine/20 relative overflow-hidden">
+          <div class="scroll-cue-line absolute inset-0 bg-brass"></div>
         </div>
+        <span>Scroll to Explore</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 01: PHILOSOPHY (STRICT HIDDEN-UNTIL-SCROLL + WORD ILLUMINATION) -->
+  <section id="philosophy" data-theme="light" class="py-28 lg:py-40 px-6 md:px-12 bg-travertine border-b border-hairlineLight">
+    <div class="max-w-[1380px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+        <div class="lg:col-span-5">
+          <div data-glide-up class="flex items-center justify-between text-[11px] uppercase tracking-[0.24em] text-sage font-semibold mb-4">
+            <span>01 / OUR PHILOSOPHY</span>
+            <span>FIG. 01 — SEMINYAK</span>
+          </div>
+          <div data-curtain-reveal class="p-3 border border-hairlineLight bg-linen/50 rounded-xl">
+            <div class="aspect-[4/5] w-full overflow-hidden rounded-lg">
+              <img src="assets/ct_home/CT_4.png" alt="Inspirasitek Architectural Interior" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <p data-glide-up class="text-xs text-mutedLight mt-4 tracking-wide">
+            Natural cross-ventilation, warm timber craftsmanship, and unfiltered tropical daylight.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 lg:pt-8">
+          <h2 data-glide-up class="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.08] text-teak mb-10">
+            Harmonizing <span class="italic">Form</span>, Authentic Materiality, and Tropical Nature.
+          </h2>
+
+          <div class="space-y-6 text-lg sm:text-xl leading-[1.7] font-normal mb-12 text-teak">
+            <p data-scrub-text>
+              Rooted in the appreciation of authentic materials and the serene tropical landscapes of Bali, Inspirasitek redefines luxury through quiet design. We believe architecture is not merely about constructing structures, but about cultivating living spaces that breathe alongside their inhabitants.
+            </p>
+            <p data-scrub-text class="text-mutedLight">
+              Our modern minimalist approach prioritizes honest functionality without compromising elegance. By stripping away non-essential ornamentation, we give center stage to natural light, optimal airflow, and precise craftsmanship—delivering enduring spaces across generations.
+            </p>
+          </div>
+
+          <div data-stagger-group class="grid grid-cols-3 gap-6 py-8 border-y border-hairlineLight mb-10">
+            <div data-stagger-item>
+              <p class="font-display text-4xl sm:text-5xl text-teak font-light">12<span class="text-brass">+</span></p>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-mutedLight mt-2 font-medium">Years in Bali</p>
+            </div>
+            <div data-stagger-item class="border-l border-hairlineLight pl-6">
+              <p class="font-display text-4xl sm:text-5xl text-teak font-light">48<span class="text-brass">+</span></p>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-mutedLight mt-2 font-medium">Built Spaces</p>
+            </div>
+            <div data-stagger-item class="border-l border-hairlineLight pl-6">
+              <p class="font-display text-4xl sm:text-5xl text-teak font-light">05</p>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-mutedLight mt-2 font-medium">Core Disciplines</p>
+            </div>
+          </div>
+
+          <div data-glide-up>
+            <a href="projects.html" data-magnetic class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-teak hover:bg-brass transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
+              <span>Explore Selected Works</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURAL STATEMENT BAND (HORIZONTAL SCROLL DRIFT) -->
+  <section data-theme="light" class="py-16 md:py-24 bg-linen/55 border-b border-hairlineLight overflow-hidden select-none">
+    <div data-drift-x="45" class="flex items-center justify-center gap-8 md:gap-14 whitespace-nowrap font-display text-4xl sm:text-6xl md:text-7xl font-light text-teak/90 tracking-tight">
+      <span>TIMELESS <em class="italic text-umber">FORM</em></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-brass inline-block"></span>
+      <span>HONEST <em class="italic text-umber">CRAFT</em></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-brass inline-block"></span>
+      <span>BUILT TO <em class="italic text-umber">ENDURE</em></span>
+    </div>
+  </section>
+
+  <!-- SECTION 02: SELECTED WORKS (CURTAIN UNVEIL 1 BY 1) -->
+  <section id="works" data-theme="light" class="py-28 lg:py-40 px-6 md:px-12 bg-travertine">
+    <div class="max-w-[1380px] mx-auto">
+      <div data-glide-up class="flex flex-col md:flex-row md:items-end justify-between border-b border-hairlineLight pb-8 mb-16 gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.28em] text-sage font-semibold">02 / CURATED PORTFOLIO</span>
+          <h2 class="font-display text-5xl sm:text-6xl font-light text-teak mt-2">Selected <span class="italic">Works.</span></h2>
+        </div>
+        <a href="projects.html" class="editorial-link inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-teak pb-1 self-start md:self-end cursor-pointer">
+          <span>View All 12 Archives</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+      </div>
+
+      <!-- Row 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-20">
+        <a href="CT_Home.html" class="work-card lg:col-span-7 block group cursor-pointer">
+          <div data-curtain-reveal data-velocity-skew class="aspect-[16/11] w-full overflow-hidden rounded-xl bg-linen">
+            <img src="assets/ct_home/CT_1.png" alt="CT's Home" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">01 / RESIDENTIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">CT's Home</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Seminyak, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">420 SQM • 2026</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="project_detail.html" class="work-card lg:col-span-5 lg:mt-20 block group cursor-pointer">
+          <div data-curtain-reveal data-velocity-skew class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-linen">
+            <img src="assets/ct_home/CT_3.png" alt="Suara Retreat" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">02 / BOUTIQUE RESORT</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Suara Retreat</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Ubud, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">680 SQM • 2025</p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-20">
+        <a href="projects.html" class="work-card lg:col-span-5 block group cursor-pointer">
+          <div data-curtain-reveal data-velocity-skew class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-linen">
+            <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1200" alt="Breeze Loft" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">03 / COMMERCIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Breeze Loft</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Canggu, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">310 SQM • 2025</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="project_detail.html" class="work-card lg:col-span-7 lg:mt-20 block group cursor-pointer">
+          <div data-curtain-reveal data-velocity-skew class="aspect-[16/11] w-full overflow-hidden rounded-xl bg-linen">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1400" alt="The Cliff Villa" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">04 / PREMIUM VILLA</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">The Cliff</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Uluwatu, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">540 SQM • 2025</p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <a href="projects.html" class="work-card lg:col-span-6 block group cursor-pointer">
+          <div data-curtain-reveal data-velocity-skew class="aspect-[16/11] w-full overflow-hidden rounded-xl bg-linen">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" alt="Niyata Residence" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">05 / RESIDENTIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Niyata Residence</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Pererenan, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">390 SQM • 2024</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="projects.html" class="work-card lg:col-span-6 block group cursor-pointer">
+          <div data-curtain-reveal data-velocity-skew class="aspect-[16/11] w-full overflow-hidden rounded-xl bg-linen">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200" alt="Lumina Pavilion" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">06 / COMMERCIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Lumina Pavilion</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Sanur, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">520 SQM • 2024</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: SCROLL-DRIVEN SERVICES SHOWCASE (ALL DETAILS VISIBLE ON SCROLL — NO CLICK NEEDED!) -->
+  <section id="services" data-theme="dark" class="py-28 lg:py-40 px-6 md:px-12 bg-obsidian text-travertine border-y border-hairlineDark">
+    <div class="max-w-[1380px] mx-auto">
+      <div data-glide-up class="flex flex-col md:flex-row md:items-end justify-between border-b border-hairlineDark pb-8 mb-16 gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.28em] text-sage font-semibold">03 / STUDIO CAPABILITIES</span>
+          <h2 class="font-display text-5xl sm:text-6xl font-light text-travertine mt-2">Our <span class="italic text-linen">Services.</span></h2>
+        </div>
+        <p class="text-sm text-mutedDark max-w-md">
+          Scroll through our five architectural disciplines—from spatial concept and bespoke joinery to turnkey construction across Bali.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Sticky Preview Frame (Auto-switches photo as you scroll 01 -> 05) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <div data-curtain-reveal class="rounded-2xl overflow-hidden bg-charcoal border border-hairlineDark">
+            <div class="aspect-[4/5] w-full overflow-hidden relative bg-obsidian">
+              <img id="service-preview-img" src="assets/ct_home/CT_2.png" alt="Service Preview" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <p id="service-preview-index" class="text-[10px] uppercase tracking-[0.25em] text-brass font-semibold">ACTIVE DISCIPLINE • 01 / 05</p>
+                  <p id="service-preview-title" class="font-display text-2xl text-travertine mt-1">Residential Architecture &amp; Living</p>
+                </div>
+                <span id="service-preview-count" class="px-3.5 py-1.5 rounded-full bg-obsidian border border-hairlineDark text-[11px] text-mutedDark shrink-0">4 Scopes</span>
+              </div>
+              <!-- Scroll Progress Indicator Dots -->
+              <div class="flex items-center gap-2 mt-5 pt-4 border-t border-hairlineDark">
+                <span class="service-rail-dot h-1 w-8 rounded-full bg-brass transition-all duration-300" data-idx="01"></span>
+                <span class="service-rail-dot h-1 w-2.5 rounded-full bg-hairlineDark transition-all duration-300" data-idx="02"></span>
+                <span class="service-rail-dot h-1 w-2.5 rounded-full bg-hairlineDark transition-all duration-300" data-idx="03"></span>
+                <span class="service-rail-dot h-1 w-2.5 rounded-full bg-hairlineDark transition-all duration-300" data-idx="04"></span>
+                <span class="service-rail-dot h-1 w-2.5 rounded-full bg-hairlineDark transition-all duration-300" data-idx="05"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Scroll-Animated Service Cards (Every Detail Automatically Revealed 1 by 1) -->
+        <div class="lg:col-span-7 space-y-8">
+          <!-- 01 -->
+          <article class="service-scroll-card is-active rounded-2xl border border-hairlineDark p-8 sm:p-10" data-idx="01" data-title="Residential Architecture &amp; Living" data-count="4 Scopes" data-img="assets/ct_home/CT_2.png">
+            <div class="flex items-baseline gap-6 mb-6">
+              <span class="service-num font-display text-3xl text-brass italic">01</span>
+              <div>
+                <h3 class="font-display text-3xl sm:text-4xl font-light text-travertine">Residential</h3>
+                <p class="text-xs uppercase tracking-[0.22em] text-sage mt-1.5 font-medium">House, Villa &amp; Apartment Interior</p>
+              </div>
+            </div>
+            <div class="pl-0 sm:pl-14 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-travertine/85 border-t border-hairlineDark/70 pt-6">
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Bedroom &amp; Living Room</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Kitchen &amp; Dining Area</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Custom Furniture</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Interior Renovation</span></div>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="service-scroll-card rounded-2xl border border-hairlineDark p-8 sm:p-10" data-idx="02" data-title="Commercial &amp; Hospitality Spaces" data-count="6 Scopes" data-img="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1200">
+            <div class="flex items-baseline gap-6 mb-6">
+              <span class="service-num font-display text-3xl text-mutedDark italic">02</span>
+              <div>
+                <h3 class="font-display text-3xl sm:text-4xl font-light text-travertine">Commercial &amp; Hospitality</h3>
+                <p class="text-xs uppercase tracking-[0.22em] text-sage mt-1.5 font-medium">Cafés, Restaurants, Retail &amp; Boutique Spaces</p>
+              </div>
+            </div>
+            <div class="pl-0 sm:pl-14 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-travertine/85 border-t border-hairlineDark/70 pt-6">
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Café &amp; Restaurant Interior</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Retail &amp; Boutique</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Office &amp; Commercial Space</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Salon &amp; Beauty Space</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Hospitality Interior</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Customer Flow &amp; Space Planning</span></div>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="service-scroll-card rounded-2xl border border-hairlineDark p-8 sm:p-10" data-idx="03" data-title="Turnkey Interior Design &amp; Build" data-count="9 Scopes" data-img="assets/ct_home/CT_4.png">
+            <div class="flex items-baseline gap-6 mb-6">
+              <span class="service-num font-display text-3xl text-mutedDark italic">03</span>
+              <div>
+                <h3 class="font-display text-3xl sm:text-4xl font-light text-travertine">Interior Design &amp; Build</h3>
+                <p class="text-xs uppercase tracking-[0.22em] text-sage mt-1.5 font-medium">From Spatial Concept &amp; 3D to Turnkey Completion</p>
+              </div>
+            </div>
+            <div class="pl-0 sm:pl-14 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-travertine/85 border-t border-hairlineDark/70 pt-6">
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Concept &amp; Interior Design</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Space Planning</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>3D Visualization</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Material &amp; Color Selection</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Working Drawing &amp; Construction</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Electrical, Lighting &amp; Finishing</span></div>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="service-scroll-card rounded-2xl border border-hairlineDark p-8 sm:p-10" data-idx="04" data-title="Bespoke Joinery &amp; Custom Furniture" data-count="6 Scopes" data-img="assets/ct_home/CT_3.png">
+            <div class="flex items-baseline gap-6 mb-6">
+              <span class="service-num font-display text-3xl text-mutedDark italic">04</span>
+              <div>
+                <h3 class="font-display text-3xl sm:text-4xl font-light text-travertine">Custom Furniture</h3>
+                <p class="text-xs uppercase tracking-[0.22em] text-sage mt-1.5 font-medium">Built-In Joinery, Kitchen Sets &amp; Bespoke Timber</p>
+              </div>
+            </div>
+            <div class="pl-0 sm:pl-14 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-travertine/85 border-t border-hairlineDark/70 pt-6">
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Built-in Furniture</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Kitchen Set &amp; Island</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Wardrobe &amp; Walk-in Closet</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>TV Cabinet &amp; Display Storage</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Custom Commercial Furniture</span></div>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="service-scroll-card rounded-2xl border border-hairlineDark p-8 sm:p-10" data-idx="05" data-title="Structural Building Construction" data-count="2 Scopes" data-img="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200">
+            <div class="flex items-baseline gap-6 mb-6">
+              <span class="service-num font-display text-3xl text-mutedDark italic">05</span>
+              <div>
+                <h3 class="font-display text-3xl sm:text-4xl font-light text-travertine">Building Construction</h3>
+                <p class="text-xs uppercase tracking-[0.22em] text-sage mt-1.5 font-medium">Residential &amp; Commercial Structural Execution</p>
+              </div>
+            </div>
+            <div class="pl-0 sm:pl-14 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-travertine/85 border-t border-hairlineDark/70 pt-6">
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Residential Villas &amp; Houses</span></div>
+              <div class="scope-item flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span><span>Commercial &amp; Hospitality Builds</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" data-theme="dark" class="bg-obsidian text-travertine pt-28 pb-12 px-6 md:px-12 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-x-0 bottom-10 text-center font-display text-[15vw] font-light tracking-[0.12em] text-travertine/[0.03] leading-none">
+      INSPIRASITEK
     </div>
 
-    <!-- HERO CAROUSEL SECTION -->
-    <header id="hero" data-theme="dark" class="relative h-screen w-full overflow-hidden bg-brandDark arch-pattern dark-pattern">
-        
-        <!-- Background Slides -->
-        <div class="carousel-slide active"><img src="assets/ct_home/CT_1.png" class="carousel-img" alt="Slide 1"></div>
-        <div class="carousel-slide"><img src="assets/ct_home/CT_2.png" class="carousel-img" alt="Slide 2"></div>
-        <div class="carousel-slide"><img src="assets/ct_home/CT_3.png" class="carousel-img" alt="Slide 3"></div>
-        
-        <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-black/20 to-black/30 z-10"></div>
-        
-        <!-- Teks Statis di Tengah -->
-        <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
-            <div class="w-full max-w-[1200px] mx-auto px-6 sm:px-12 text-center mt-12">
-                <span class="ascend-up block font-heading text-xs md:text-sm uppercase tracking-[0.3em] text-brandCream/80 mb-4">
-                    Architectural Studio & Living
-                </span>
-                <h1 class="ascend-up text-4xl sm:text-5xl md:text-[5rem] font-heading font-light uppercase text-white tracking-tight mb-6 leading-[1.1]">
-                    Make your dream home come true<br class="hidden md:block"> with <span class="font-medium text-brandCream">architectural inspiration.</span>
-                </h1>
-            </div>
+    <div class="max-w-[1380px] mx-auto relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 pb-20 border-b border-hairlineDark">
+        <div class="lg:col-span-5 flex flex-col justify-between gap-10" data-glide-up>
+          <div>
+            <img src="assets/logo_inspirasitek.png" alt="Inspirasitek" class="h-14 w-auto object-contain mb-6" style="filter: brightness(0) invert(1);" />
+            <p class="text-base text-mutedDark max-w-sm leading-relaxed">
+              Partner with us for an exceptional architectural journey, from initial spatial vision to final turnkey construction.
+            </p>
+          </div>
+          <div class="space-y-2 text-sm text-travertine/90">
+            <a href="https://wa.me/6281234567890" class="block hover:text-brass transition-colors">+62 812 3456 7890</a>
+            <a href="mailto:info@inspirasitek.com" class="block hover:text-brass transition-colors">info@inspirasitek.com</a>
+            <p class="text-mutedDark pt-2">Jl. Raya Seminyak No. 99, Kuta, Bali, Indonesia</p>
+          </div>
         </div>
 
-        <!-- Carousel Controls -->
-        <div class="absolute bottom-10 md:bottom-20 right-6 sm:right-12 z-30 flex gap-4">
-            <button id="btn-prev" class="w-12 h-12 flex items-center justify-center rounded-full border border-white/30 text-white hover:bg-white hover:text-brandDark transition-colors duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M15 19l-7-7 7-7"></path></svg>
-            </button>
-            <button id="btn-next" class="w-12 h-12 flex items-center justify-center rounded-full border border-white/30 text-white hover:bg-white hover:text-brandDark transition-colors duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
-            </button>
+        <div class="lg:col-span-7 flex flex-col justify-between items-start" data-glide-up data-delay="0.12">
+          <div>
+            <span class="text-xs uppercase tracking-[0.28em] text-sage font-semibold">START A CONVERSATION</span>
+            <h2 class="font-display text-5xl sm:text-7xl font-light leading-[1.02] text-travertine mt-3 mb-10">
+              Begin Your <span class="italic text-linen">Architectural</span> Journey.
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <a href="mailto:info@inspirasitek.com" data-magnetic class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-brass hover:bg-umber transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
+              <span>Schedule Consultation</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+            </a>
+            <a href="https://instagram.com/inspirasitek" target="_blank" rel="noopener" data-magnetic class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-travertine/25 hover:border-travertine hover:bg-travertine/10 transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
+              <span>Instagram</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+            </a>
+          </div>
         </div>
-    </header>
+      </div>
 
-    <!-- ABOUT US SECTION -->
-    <section id="about" data-theme="light" class="py-32 md:py-48 w-full arch-pattern text-brandBrown">
-        <div class="max-w-[1200px] mx-auto px-6 sm:px-12 grid md:grid-cols-2 gap-16 md:gap-24 items-center">
-            <div class="order-2 md:order-1">
-                <span class="ascend-right block font-heading text-sm uppercase tracking-[0.2em] mb-4 text-brandSage font-medium">Our Philosophy</span>
-                <h2 class="ascend-right text-5xl md:text-6xl font-heading font-light leading-tight mb-8">
-                    Harmonizing <span class="font-medium">Form</span> and <span class="font-medium">Nature.</span>
-                </h2>
-                <div class="space-y-6 text-brandBrown/80 font-light leading-relaxed mb-10 text-lg ascend-right" style="transition-delay: 0.1s;">
-                    <p>Rooted in the appreciation of authentic materials and the serene tropical landscapes of Bali, Inspirasitek redefines luxury through quiet design. We believe that architecture is not merely about constructing structures, but about cultivating living spaces that breathe alongside their inhabitants.</p>
-                    <p>Our modern minimalist approach prioritizes honest functionality without compromising elegance. By stripping away non-essential ornamentation, we give center stage to natural light, optimal airflow, and precise craftsmanship. We deliver exclusive properties that remain timeless, tranquil, and enduring across generations.</p>
-                </div>
-                <div class="ascend-right" style="transition-delay: 0.2s;">
-                    <a href="#portfolio" class="nav-link inline-block font-heading text-lg border-b border-brandBrown pb-1 uppercase tracking-wider hover:text-brandSage hover:border-brandSage transition-colors">
-                        Explore Our Works
-                    </a>
-                </div>
-            </div>
-            <div class="order-1 md:order-2 mb-10 md:mb-0">
-                <div class="square-wipe w-full h-auto aspect-[3/4] overflow-hidden shadow-xl bg-gray-200">
-                    <img src="assets/about_img.jpg" alt="About Us" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
-                </div>
-            </div>
-        </div>
-    </section>
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] uppercase tracking-[0.22em] text-mutedDark">
+        <p>&copy; 2026 INSPIRASITEK STUDIO. ALL RIGHTS RESERVED.</p>
+        <a href="#" class="hover:text-travertine transition-colors">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
 
-    <!-- OUR WORKS (PORTFOLIO) SECTION -->
-    <section id="portfolio" data-theme="light" class="pt-16 pb-32 w-full arch-pattern text-brandBrown relative z-10">
-        <div class="max-w-[1400px] mx-auto px-6 sm:px-12">
-            
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-brandBrown/20 pb-6">
-                <div>
-                    <h2 class="ascend-right text-4xl md:text-5xl font-heading font-light uppercase tracking-tight text-brandBrown">
-                        Selected <span class="font-medium">Works</span>
-                    </h2>
-                </div>
-                <div class="ascend-left mt-4 md:mt-0">
-                    <a href="projects.html" class="font-heading text-sm uppercase tracking-widest text-brandBrown hover:text-brandSage transition-colors border-b border-brandBrown hover:border-brandSage pb-1">
-                        View All Projects
-                    </a>
-                </div>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 w-full">
-                
-                <!-- PORTFOLIO ITEM 1 -->
-                <a href="projects.html" class="portfolio-item square-wipe group relative block overflow-hidden aspect-[4/5] bg-gray-200 w-full shadow-lg">
-                    <img src="assets/ct_home/CT_1.png" alt="CT's Home" class="portfolio-img absolute inset-0 w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brandDark/80 via-transparent to-transparent group-hover:from-brandDark/90 transition-colors duration-500"></div>
-                    <div class="absolute bottom-6 left-6 right-6 z-10">
-                        <h3 class="font-heading text-2xl text-white font-medium uppercase tracking-wide">CT's Home</h3>
-                        <p class="font-body text-white/80 text-[10px] sm:text-xs mt-1 tracking-widest uppercase">Seminyak | Residential</p>
-                    </div>
-                </a>
+  <!-- FLOATING WHATSAPP CONCIERGE PILL -->
+  <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp Concierge" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-obsidian/95 backdrop-blur-md border border-hairlineDark hover:border-brass text-travertine text-[11px] font-semibold uppercase tracking-[0.2em] shadow-2xl transition-all hover:-translate-y-0.5 cursor-pointer">
+    <span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
+    <span>WhatsApp</span>
+  </a>
 
-                <!-- PORTFOLIO ITEM 2 -->
-                <a href="projects.html" class="portfolio-item square-wipe group relative block overflow-hidden aspect-[4/5] bg-gray-200 w-full shadow-lg" style="transition-delay: 0.1s;">
-                    <img src="assets/ct_home/CT_2.png" alt="Suara Retreat" class="portfolio-img absolute inset-0 w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brandDark/80 via-transparent to-transparent group-hover:from-brandDark/90 transition-colors duration-500"></div>
-                    <div class="absolute bottom-6 left-6 right-6 z-10">
-                        <h3 class="font-heading text-2xl text-white font-medium uppercase tracking-wide">Suara Retreat</h3>
-                        <p class="font-body text-white/80 text-[10px] sm:text-xs mt-1 tracking-widest uppercase">Ubud | Boutique Resort</p>
-                    </div>
-                </a>
+  <script src="assets/motion.js"></script>
+  <script>
+    // Hero Project Switcher
+    const heroProjects = [
+      { idx: 'FEATURED 01 / 03', title: "CT's Home", meta: 'Seminyak, Bali • 2026', thumb: 'assets/ct_home/CT_2.png', href: 'CT_Home.html' },
+      { idx: 'FEATURED 02 / 03', title: 'Suara Retreat', meta: 'Ubud, Bali • 2025', thumb: 'assets/ct_home/CT_3.png', href: 'project_detail.html' },
+      { idx: 'FEATURED 03 / 03', title: 'The Cliff', meta: 'Uluwatu, Bali • 2025', thumb: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=400', href: 'project_detail.html' }
+    ];
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.hero-bg-slide');
+    const cardIdx = document.getElementById('hero-card-index');
+    const cardTitle = document.getElementById('hero-card-title');
+    const cardMeta = document.getElementById('hero-card-meta');
+    const cardThumb = document.getElementById('hero-card-thumb');
+    const cardLink = document.getElementById('hero-card-link');
 
-                <!-- PORTFOLIO ITEM 3 -->
-                <a href="projects.html" class="portfolio-item square-wipe group relative block overflow-hidden aspect-[4/5] bg-gray-200 w-full shadow-lg" style="transition-delay: 0.2s;">
-                    <img src="assets/portfolio_3.jpg" alt="Breeze Loft" class="portfolio-img absolute inset-0 w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brandDark/80 via-transparent to-transparent group-hover:from-brandDark/90 transition-colors duration-500"></div>
-                    <div class="absolute bottom-6 left-6 right-6 z-10">
-                        <h3 class="font-heading text-2xl text-white font-medium uppercase tracking-wide">Breeze Loft</h3>
-                        <p class="font-body text-white/80 text-[10px] sm:text-xs mt-1 tracking-widest uppercase">Canggu | Commercial</p>
-                    </div>
-                </a>
-                
-                <!-- PORTFOLIO ITEM 4 -->
-                <a href="projects.html" class="portfolio-item square-wipe group relative block overflow-hidden aspect-[4/5] bg-gray-200 w-full shadow-lg">
-                    <img src="assets/portfolio_4.jpg" alt="The Cliff" class="portfolio-img absolute inset-0 w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brandDark/80 via-transparent to-transparent group-hover:from-brandDark/90 transition-colors duration-500"></div>
-                    <div class="absolute bottom-6 left-6 right-6 z-10">
-                        <h3 class="font-heading text-2xl text-white font-medium uppercase tracking-wide">The Cliff</h3>
-                        <p class="font-body text-white/80 text-[10px] sm:text-xs mt-1 tracking-widest uppercase">Uluwatu | Premium Villa</p>
-                    </div>
-                </a>
-                
-                <!-- PORTFOLIO ITEM 5 -->
-                <a href="projects.html" class="portfolio-item square-wipe group relative block overflow-hidden aspect-[4/5] bg-gray-200 w-full shadow-lg" style="transition-delay: 0.1s;">
-                    <img src="assets/portfolio_5.jpg" alt="Niyata Res." class="portfolio-img absolute inset-0 w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brandDark/80 via-transparent to-transparent group-hover:from-brandDark/90 transition-colors duration-500"></div>
-                    <div class="absolute bottom-6 left-6 right-6 z-10">
-                        <h3 class="font-heading text-2xl text-white font-medium uppercase tracking-wide">Niyata Res.</h3>
-                        <p class="font-body text-white/80 text-[10px] sm:text-xs mt-1 tracking-widest uppercase">Pererenan | Residential</p>
-                    </div>
-                </a>
-                
-                <!-- PORTFOLIO ITEM 6 -->
-                <a href="projects.html" class="portfolio-item square-wipe group relative block overflow-hidden aspect-[4/5] bg-gray-200 w-full shadow-lg" style="transition-delay: 0.2s;">
-                    <img src="assets/portfolio_6.jpg" alt="Lumina Pavilion" class="portfolio-img absolute inset-0 w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brandDark/80 via-transparent to-transparent group-hover:from-brandDark/90 transition-colors duration-500"></div>
-                    <div class="absolute bottom-6 left-6 right-6 z-10">
-                        <h3 class="font-heading text-2xl text-white font-medium uppercase tracking-wide">Lumina Pavilion</h3>
-                        <p class="font-body text-white/80 text-[10px] sm:text-xs mt-1 tracking-widest uppercase">Sanur | Commercial</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
+    function setSlide(n) {
+      currentSlide = (n + heroProjects.length) % heroProjects.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+      const p = heroProjects[currentSlide];
+      cardIdx.textContent = p.idx;
+      cardTitle.textContent = p.title;
+      cardMeta.textContent = p.meta;
+      cardThumb.src = p.thumb;
+      cardLink.href = p.href;
+    }
 
-    <!-- SERVICES SECTION -->
-    <section id="services" data-theme="light" class="pt-16 md:pt-24 pb-32 md:pb-48 w-full arch-pattern bg-brandCream text-brandBrown relative z-10">
-        <div class="max-w-[1400px] mx-auto px-6 sm:px-12">
-            
-            <div class="text-center mb-24">
-                <span class="ascend-up block font-heading text-xs uppercase tracking-[0.2em] mb-3 text-brandSage font-medium">Our Expertise</span>
-                <h2 class="ascend-up text-5xl md:text-6xl font-heading font-light uppercase tracking-tight text-brandBrown">
-                    Our <span class="font-medium">Services.</span>
-                </h2>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start relative">
-                
-                <!-- KOLOM KIRI (Gambar) -->
-                <div class="hidden lg:flex lg:col-span-3 flex-col gap-[45rem] mt-12">
-                    <div class="square-wipe w-full aspect-[3/4] overflow-hidden rounded-sm shadow-xl bg-gray-200">
-                        <img src="assets/services_1.jpg" alt="Residential" class="w-full h-full object-cover">
-                    </div>
-                    <div class="square-wipe w-full aspect-[3/4] overflow-hidden rounded-sm shadow-xl bg-gray-200">
-                        <img src="assets/services_3.jpg" alt="Interior" class="w-full h-full object-cover">
-                    </div>
-                </div>
-
-                <!-- KOLOM TENGAH (Teks Layanan) -->
-                <div class="w-full lg:col-span-6 flex flex-col gap-16 md:gap-20 px-0 lg:px-6">
-                    <!-- 01 -->
-                    <div class="ascend-up border-t border-brandBrown/20 pt-8">
-                        <span class="font-heading text-2xl text-brandBrown/40 mb-2 block">01</span>
-                        <h3 class="font-heading text-3xl md:text-4xl font-light uppercase leading-tight mb-4 text-brandBrown">Residential</h3>
-                        <p class="font-medium text-[10px] md:text-xs tracking-[0.2em] text-brandSage uppercase mb-8">House, Villa & Apartment Interior.</p>
-                        <ul class="font-light space-y-4 text-brandBrown/80 text-sm grid grid-cols-1 sm:grid-cols-2 gap-x-4">
-                            <li>• Bedroom & Living Room</li><li>• Kitchen & Dining Area</li><li>• Custom Furniture</li><li>• Interior Renovation</li>
-                        </ul>
-                    </div>
-                    <!-- 02 -->
-                    <div class="ascend-up border-t border-brandBrown/20 pt-8">
-                        <span class="font-heading text-2xl text-brandBrown/40 mb-2 block">02</span>
-                        <h3 class="font-heading text-3xl md:text-4xl font-light uppercase leading-tight mb-4 text-brandBrown">Commercial & Hospitality</h3>
-                        <p class="font-medium text-[10px] md:text-xs tracking-[0.2em] text-brandSage uppercase mb-8">Cafés, Restaurants, Retail & Commercial Spaces</p>
-                        <ul class="font-light space-y-4 text-brandBrown/80 text-sm grid grid-cols-1 sm:grid-cols-2 gap-x-4">
-                            <li>• Café & Restaurant Interior</li><li>• Retail & Boutique</li><li>• Office & Commercial Space</li><li>• Salon & Beauty Space</li><li>• Hospitality Interior</li><li>• Customer Flow & Space Planning</li>
-                        </ul>
-                    </div>
-                    <!-- 03 -->
-                    <div class="ascend-up border-t border-brandBrown/20 pt-8">
-                        <span class="font-heading text-2xl text-brandBrown/40 mb-2 block">03</span>
-                        <h3 class="font-heading text-3xl md:text-4xl font-light uppercase leading-tight mb-4 text-brandBrown">Interior Design & Build</h3>
-                        <p class="font-medium text-[10px] md:text-xs tracking-[0.2em] text-brandSage uppercase mb-8">From Concept to Completion</p>
-                        <ul class="font-light space-y-4 text-brandBrown/80 text-sm grid grid-cols-1 sm:grid-cols-2 gap-x-4">
-                            <li>• Concept & Interior Design</li><li>• Space Planning</li><li>• 3D Visualization</li><li>• Material & Color Selection</li><li>• Working Drawing</li><li>• Interior Construction</li><li>• Custom Furniture</li><li>• Electrical & Lighting</li><li>• Finishing & Installation</li>
-                        </ul>
-                    </div>
-                    <!-- 04 -->
-                    <div class="ascend-up border-t border-brandBrown/20 pt-8">
-                        <span class="font-heading text-2xl text-brandBrown/40 mb-2 block">04</span>
-                        <h3 class="font-heading text-3xl md:text-4xl font-light uppercase leading-tight mb-4 text-brandBrown">Custom Furniture</h3>
-                        <p class="font-medium text-[10px] md:text-xs tracking-[0.2em] text-brandSage uppercase mb-8">Furniture Designed for Your Space</p>
-                        <ul class="font-light space-y-4 text-brandBrown/80 text-sm grid grid-cols-1 sm:grid-cols-2 gap-x-4">
-                            <li>• Built-in Furniture</li><li>• Kitchen Set</li><li>• Wardrobe</li><li>• TV Cabinet</li><li>• Display & Storage</li><li>• Custom Commercial Furniture</li>
-                        </ul>
-                    </div>
-                    <!-- 05 -->
-                    <div class="ascend-up border-t border-brandBrown/20 pt-8">
-                        <span class="font-heading text-2xl text-brandBrown/40 mb-2 block">05</span>
-                        <h3 class="font-heading text-3xl md:text-4xl font-light uppercase leading-tight mb-4 text-brandBrown">Building Construction</h3>
-                        <ul class="font-light space-y-4 text-brandBrown/80 text-sm mt-8">
-                            <li>• Residential</li><li>• Commercial</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- KOLOM KANAN (Gambar) -->
-                <div class="hidden lg:flex lg:col-span-3 flex-col gap-[35rem] mt-96">
-                    <div class="square-wipe w-full aspect-[4/5] overflow-hidden rounded-sm shadow-xl bg-gray-200">
-                        <img src="assets/services_2.jpg" alt="Commercial" class="w-full h-full object-cover">
-                    </div>
-                    <div class="square-wipe w-full aspect-[4/5] overflow-hidden rounded-sm shadow-xl bg-gray-200">
-                        <img src="assets/services_4.jpg" alt="Construction" class="w-full h-full object-cover">
-                    </div>
-                </div>
-                
-                <!-- Fallback Mobile Grid -->
-                <div class="lg:hidden grid grid-cols-2 gap-4 mt-12 w-full">
-                    <div class="square-wipe aspect-[3/4] overflow-hidden rounded-sm shadow-lg"><img src="assets/services_1.jpg" class="w-full h-full object-cover"></div>
-                    <div class="square-wipe aspect-[3/4] overflow-hidden rounded-sm shadow-lg mt-8"><img src="assets/services_2.jpg" class="w-full h-full object-cover"></div>
-                    <div class="square-wipe aspect-[3/4] overflow-hidden rounded-sm shadow-lg"><img src="assets/services_3.jpg" class="w-full h-full object-cover"></div>
-                    <div class="square-wipe aspect-[3/4] overflow-hidden rounded-sm shadow-lg mt-8"><img src="assets/services_4.jpg" class="w-full h-full object-cover"></div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer data-theme="dark" class="bg-brandDark text-brandCream pt-32 pb-8 w-full relative z-10 arch-pattern dark-pattern">
-        <div class="max-w-[1400px] mx-auto px-6 sm:px-12">
-            <div class="flex flex-col lg:flex-row justify-between items-start gap-20 lg:gap-12 mb-32 md:mb-48">
-                <div class="w-full lg:w-4/12 flex flex-col justify-between h-full ascend-right">
-                    <p class="font-light text-brandCream/80 text-lg md:text-xl max-w-sm mb-16 md:mb-32 leading-relaxed">
-                        Partner with us for an exceptional design journey, from initial vision to final construction.
-                    </p>
-                    <div class="space-y-4 font-light text-brandCream/90 text-sm md:text-base tracking-wide">
-                        <a href="https://wa.me/6281234567890" class="block hover:text-brandSage transition-colors">+62 812 3456 7890</a>
-                        <a href="mailto:info@inspirasitek.com" class="block hover:text-brandSage transition-colors">info@inspirasitek.com</a>
-                        <p class="pt-6 text-brandCream/60">Jl. Raya Seminyak No. 99<br>Kuta, Bali, Indonesia</p>
-                    </div>
-                </div>
-                <div class="w-full lg:w-7/12 flex flex-col items-start ascend-left">
-                    <h2 class="font-heading text-6xl sm:text-7xl md:text-[7.5rem] font-light tracking-tight text-white leading-[1] mb-12 lg:mb-16">
-                        Start Your<br>Project.
-                    </h2>
-                    <div class="flex flex-wrap gap-4 w-full">
-                        <a href="mailto:info@inspirasitek.com" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-brandDark font-medium text-xs tracking-[0.15em] uppercase hover:bg-brandSage hover:text-white transition-colors rounded-full">
-                            Contact Us
-                        </a>
-                        <a href="https://instagram.com/inspirasitek" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-transparent border border-white/30 text-white font-medium text-xs tracking-[0.15em] uppercase hover:border-white hover:bg-white/10 transition-colors rounded-full">
-                            Instagram
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] sm:text-xs font-light text-brandCream/40 tracking-[0.2em] uppercase ascend-right">
-                <p>&copy; 2026 INSPIRASITEK STUDIO. ALL RIGHTS RESERVED.</p>
-                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- STICKY WHATSAPP BUTTON -->
-    <a href="https://wa.me/6281234567890" target="_blank" class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 group">
-        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.031 0C5.385 0 0 5.388 0 12.037c0 2.112.553 4.186 1.597 5.998L.1 23.996l6.113-1.603a12.034 12.034 0 005.818 1.498c6.645 0 12.032-5.388 12.032-12.037C24.063 5.388 18.676 0 12.031 0zm-.008 21.84c-1.785 0-3.535-.48-5.074-1.39l-.364-.216-3.77 1.002.997-3.676-.237-.376A9.972 9.972 0 012.062 12.03c0-5.513 4.488-10.005 10.001-10.005 5.515 0 10.003 4.492 10.003 10.005 0 5.512-4.488 10.004-10.003 10.004h-.032zm5.492-7.502c-.302-.151-1.784-.881-2.061-.98-.277-.1-.479-.151-.681.151-.2.302-.781.98-.957 1.18-.176.202-.353.227-.655.076-1.503-.761-2.73-1.637-3.79-3.411-.176-.302-.018-.465.133-.616.135-.135.303-.353.454-.53.151-.176.202-.301.302-.503.101-.202.051-.377-.025-.529-.076-.151-.681-1.637-.933-2.242-.246-.593-.496-.513-.681-.522-.176-.008-.378-.008-.58-.008-.202 0-.529.076-.807.378-.277.302-1.059 1.034-1.059 2.518 0 1.484 1.084 2.919 1.235 3.12.151.202 2.128 3.245 5.155 4.547.72.311 1.28.497 1.718.636.723.23 1.381.197 1.902.119.585-.088 1.784-.73 2.036-1.435.252-.705.252-1.31.176-1.436-.075-.126-.277-.202-.579-.353z"/></svg>
-    </a>
-
-    <!-- JAVASCRIPT -->
-    <script>
-        // 1. Lenis Smooth Scroll
-        const lenis = new Lenis({ duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smooth: true });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
-
-        // 2. Preloader Split Reveal & Trigger Hero Animasi
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.body.classList.add('loaded'); 
-                setTimeout(() => { document.getElementById('preloader').style.display = 'none'; }, 1200);
-                
-                // Trigger teks hero agar muncul setelah layar terbelah
-                setTimeout(() => {
-                    document.querySelectorAll('.ascend-up').forEach(el => el.classList.add('active'));
-                }, 400);
-            }, 800); 
-        });
-
-        // 3. Carousel Logic
-        const slides = document.querySelectorAll('.carousel-slide');
-        const btnPrev = document.getElementById('btn-prev');
-        const btnNext = document.getElementById('btn-next');
-        let currentSlide = 0;
-        let slideInterval;
-
-        function goToSlide(index) {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (index + slides.length) % slides.length;
-            slides[currentSlide].classList.add('active');
-            resetInterval();
-        }
-        function nextSlide() { goToSlide(currentSlide + 1); }
-        function prevSlide() { goToSlide(currentSlide - 1); }
-        btnNext.addEventListener('click', nextSlide);
-        btnPrev.addEventListener('click', prevSlide);
-        function resetInterval() {
-            clearInterval(slideInterval);
-            slideInterval = setInterval(nextSlide, 5000); 
-        }
-        resetInterval();
-
-        // 4. Navbar Fix Click Logic
-        document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
-            link.addEventListener('click', (e) => {
-                const targetId = link.getAttribute('href').replace('index.html', ''); // bersihkan link
-                if (targetId && targetId.startsWith('#')) {
-                    e.preventDefault();
-                    if (!document.getElementById('mobile-menu').classList.contains('opacity-0')) {
-                        document.getElementById('mobile-menu-btn').click(); // tutup menu
-                    }
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) lenis.scrollTo(targetElement, { offset: 0, duration: 1.2 });
-                }
-            });
-        });
-
-        // 5. Navbar Show/Hide
-        let lastScroll = 0;
-        const navbar = document.getElementById('navbar');
-        lenis.on('scroll', (e) => {
-            const currentScroll = e.animatedScroll;
-            if (currentScroll > lastScroll && currentScroll > 100) navbar.classList.add('nav-hidden');
-            else if (currentScroll < lastScroll) navbar.classList.remove('nav-hidden');
-            lastScroll = currentScroll;
-        });
-
-        // 6. Smart Navbar Theme Observer
-        const themeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const theme = entry.target.getAttribute('data-theme');
-                    const navLinks = document.querySelectorAll('.nav-link');
-                    const navLogo = document.getElementById('nav-logo');
-                    const menuBtn = document.getElementById('mobile-menu-btn');
-
-                    if (theme === 'light') {
-                        navLinks.forEach(link => { link.classList.remove('text-white'); link.classList.add('text-brandBrown'); });
-                        navLogo.style.filter = 'brightness(0)'; 
-                        menuBtn.classList.remove('text-white'); menuBtn.classList.add('text-brandBrown');
-                    } else {
-                        navLinks.forEach(link => { link.classList.remove('text-brandBrown'); link.classList.add('text-white'); });
-                        navLogo.style.filter = 'brightness(0) invert(1)'; 
-                        menuBtn.classList.remove('text-brandBrown'); menuBtn.classList.add('text-white');
-                    }
-                }
-            });
-        }, { rootMargin: '-10% 0px -85% 0px' }); 
-        document.querySelectorAll('section, header, footer').forEach(sec => { if (sec.hasAttribute('data-theme')) themeObserver.observe(sec); });
-
-// 7. Scroll Animations (Wipe & Ascend)
-        const animObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Memberikan sedikit waktu (delay) agar elemen selesai dirender sebelum animasi berjalan
-                    setTimeout(() => {
-                        entry.target.classList.add('active');
-                    }, 50);
-                    observer.unobserve(entry.target);
-                }
-            });
-        // PERBAIKAN: threshold diubah menjadi 0 agar animasi tidak macet saat elemen terpotong clip-path
-        }, { root: null, rootMargin: '50px 0px 0px 0px', threshold: 0 }); 
-        
-        // Pilih elemen yang bukan di hero (karena hero ditrigger saat preloader selesai)
-        document.querySelectorAll('.ascend-right, .ascend-left, .ascend-up, .square-wipe').forEach(el => {
-            if (!el.closest('#hero')) animObserver.observe(el);
-        });
-
-        // 8. Mobile Menu Button
-        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconPath = this.querySelector('path');
-            if(mobileMenu.classList.contains('opacity-0')) {
-                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
-                iconPath.setAttribute('d', 'M6 18L18 6M6 6l12 12');
-            } else {
-                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
-                iconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-            }
-        });
-    </script>
+    document.getElementById('hero-next').addEventListener('click', () => setSlide(currentSlide + 1));
+    document.getElementById('hero-prev').addEventListener('click', () => setSlide(currentSlide - 1));
+    setInterval(() => setSlide(currentSlide + 1), 6500);
+  </script>
 </body>
 </html>

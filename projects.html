@@ -1,622 +1,399 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Works | Inspirasitek</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Lenis Smooth Scroll -->
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
-    
-    <!-- Tailwind Custom Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        heading: ['"Aristotelica Pro Condensed"', 'Oswald', 'sans-serif'],
-                        body: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brandBrown: '#4A2C11', 
-                        brandCream: '#F1E9D7', 
-                        brandSage: '#A8A375',  
-                        brandDark: '#333333'
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Works | Inspirasitek Architectural Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            travertine: '#F5EFE4',
+            linen: '#EBE2D2',
+            obsidian: '#171614',
+            charcoal: '#22201D',
+            teak: '#2C1A0E',
+            umber: '#4A2C11',
+            sage: '#7D7A52',
+            brass: '#A16207',
+            mutedLight: '#6B5A4C',
+            mutedDark: '#A89F91',
+            hairlineLight: '#D8CEC0',
+            hairlineDark: '#33302B',
+          }
         }
-    </script>
-
-    <style>
-        /* ================= ANIMASI OPENING (SPLIT REVEAL) ================= */
-        #preloader {
-            position: fixed; inset: 0; z-index: 9999; display: flex; pointer-events: none;
-        }
-        .split-panel {
-            flex: 1; background-color: #F1E9D7; height: 100vh;
-            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
-        }
-        .preloader-logo {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            transition: opacity 0.4s ease, transform 0.8s ease; z-index: 10000;
-        }
-        /* Saat halaman dimuat, panel membelah ke kiri dan kanan */
-        body.loaded .split-panel.left { transform: translateX(-100%); }
-        body.loaded .split-panel.right { transform: translateX(100%); }
-        body.loaded .preloader-logo { opacity: 0; transform: translate(-50%, -60%); }
-
-        /* ================= TEKSTUR ARSITEKTUR ================= */
-        .arch-pattern { position: relative; }
-        .arch-pattern::before {
-            content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-            background-image: 
-                linear-gradient(currentColor 1px, transparent 1px),
-                linear-gradient(90deg, currentColor 1px, transparent 1px),
-                radial-gradient(currentColor 1px, transparent 1px);
-            background-size: 100px 100px, 100px 100px, 20px 20px;
-            background-position: -1px -1px, -1px -1px, -1px -1px;
-            opacity: 0.05; 
-        }
-        .arch-pattern > * { position: relative; z-index: 1; }
-
-        /* ================= CAROUSEL HIGHLIGHTS ================= */
-        .carousel-slide {
-            position: absolute; inset: 0; opacity: 0; pointer-events: none;
-            transition: opacity 1.2s ease;
-        }
-        .carousel-slide.active { opacity: 1; pointer-events: auto; z-index: 10; }
-        .carousel-img {
-            width: 100%; height: 100%; object-fit: cover; transform: scale(1.05);
-            transition: transform 6s ease-out; /* Slow zoom paralax effect */
-        }
-        .carousel-slide.active .carousel-img { transform: scale(1); }
-        
-        /* Text Reveal dalam Carousel */
-        .carousel-text { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-        .carousel-slide.active .carousel-text { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
-
-        /* ================= SCROLL ANIMATIONS (ASCEND & WIPE) ================= */
-        /* Ascend to Right (Dari kiri bawah ke kanan atas) */
-        .ascend-right { opacity: 0; transform: translate(-40px, 40px); transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
-        .ascend-right.active { opacity: 1; transform: translate(0, 0); }
-
-        /* Ascend to Left (Dari kanan bawah ke kiri atas) */
-        .ascend-left { opacity: 0; transform: translate(40px, 40px); transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
-        .ascend-left.active { opacity: 1; transform: translate(0, 0); }
-
-        /* Square Wipe (Untuk Gambar: Terpotong dari bawah, tersingkap ke atas) */
-        .square-wipe { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1); }
-        .square-wipe.active { clip-path: inset(0 0 0 0); }
-
-        /* Navbar Transition */
-        #navbar { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); background-color: transparent !important; }
-        .nav-hidden { transform: translateY(-100%); }
-        .nav-link { transition: color 0.4s ease; }
-
-        /* Hover Effect pada Project Card */
-        .project-card { overflow: hidden; position: relative; }
-        .project-img-inner { transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-        .project-card:hover .project-img-inner { transform: scale(1.05); }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body { background: #F5EFE4; color: #2C1A0E; }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(rgba(74, 44, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 44, 17, 0.06) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+    [data-glide-up], [data-curtain-reveal], [data-stagger-item] { opacity: 0; }
+    #smart-navbar { background: transparent !important; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    #smart-navbar.nav-hidden { transform: translateY(-100%); }
+    #nav-logo { transition: filter 0.45s ease, transform 0.4s ease; }
+    .nav-adaptive { transition: color 0.4s ease; }
+    .editorial-link { position: relative; }
+    .editorial-link::after {
+      content: ""; position: absolute; left: 0; bottom: -5px; width: 100%; height: 1px;
+      background: currentColor; transform: scaleX(0); transform-origin: right;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editorial-link:hover::after, .editorial-link.active::after { transform: scaleX(1); transform-origin: left; }
+    .work-card img { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .work-card:hover img { transform: scale(1.045); }
+    .filter-pill.is-active { background-color: #2C1A0E; color: #F5EFE4; border-color: #2C1A0E; }
+  </style>
+  <noscript><style>#split-preloader{display:none!important;}[data-glide-up],[data-curtain-reveal],[data-stagger-item]{opacity:1!important;}</style></noscript>
 </head>
-<body class="font-body text-brandBrown bg-brandCream antialiased overflow-x-hidden arch-pattern">
+<body class="font-sans antialiased bg-travertine text-teak overflow-x-clip selection:bg-brass selection:text-travertine">
 
-    <!-- PRELOADER (SPLIT REVEAL) -->
-    <div id="preloader">
-        <div class="split-panel left"></div>
-        <div class="split-panel right"></div>
-        <div class="preloader-logo text-center">
-            <h1 class="font-heading text-5xl font-medium tracking-widest text-brandBrown uppercase">INSPIRASITEK</h1>
+  <!-- DEEP OBSIDIAN SPLIT-REVEAL ARCHITECTURAL SPLASH SCREEN -->
+  <div id="split-preloader" class="fixed inset-0 z-[100] flex pointer-events-auto overflow-hidden">
+    <div class="split-panel-left flex-1 h-full bg-obsidian blueprint-grid border-r border-travertine/10"></div>
+    <div class="split-panel-right flex-1 h-full bg-obsidian blueprint-grid"></div>
+    <div class="preloader-center absolute inset-0 flex flex-col items-center justify-center z-10 px-6">
+      <div class="preloader-logo-wrap opacity-0 translate-y-4 flex flex-col items-center">
+        <img src="assets/logo_inspirasitek.png" alt="Inspirasitek" class="h-16 md:h-20 w-auto object-contain mb-5" style="filter: brightness(0) invert(1);" />
+        <p class="font-display text-3xl sm:text-4xl tracking-[0.34em] text-travertine font-light uppercase">OUR WORKS</p>
+        <div class="w-56 h-[1px] bg-travertine/15 mt-6 overflow-hidden">
+          <div class="preloader-progress w-full h-full bg-brass origin-left scale-x-0"></div>
         </div>
+        <div class="w-56 flex items-center justify-between mt-3 text-[10px] uppercase tracking-[0.28em] text-mutedDark font-medium">
+          <span>SELECTED ARCHIVES</span>
+          <span id="preloader-counter" class="font-mono text-travertine">00%</span>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- SMART NAVBAR -->
-    <nav id="navbar" class="fixed w-full z-50 top-0 py-6 md:py-8 transition-transform duration-500">
-        <div class="max-w-[1400px] mx-auto px-6 sm:px-12 flex justify-between items-center">
-            <a href="index.html" class="flex items-center relative z-50 -ml-2 md:-ml-6">
-                <!-- Logo transisi warna otomatis oleh JS -->
-                <img id="nav-logo" src="assets/logo_inspirasitek.png" alt="Inspirasitek Logo" class="h-100 md:h-100 w-auto object-contain transition-all duration-500 drop-shadow-md" style="filter: brightness(0) invert(1);">
-            </a>
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex space-x-10 items-center">
-                <a href="index.html" class="nav-link text-sm font-medium uppercase tracking-widest text-white hover:underline underline-offset-8 drop-shadow-md">Home</a>
-                <a href="index.html#about" class="nav-link text-sm font-medium uppercase tracking-widest text-white hover:underline underline-offset-8 drop-shadow-md">About</a>
-                <a href="index.html#services" class="nav-link text-sm font-medium uppercase tracking-widest text-white hover:underline underline-offset-8 drop-shadow-md">Services</a>
-                <a href="projects.html" class="nav-link text-sm font-medium uppercase tracking-widest text-white underline underline-offset-8 drop-shadow-md">Works</a>
-            </div>
-            <!-- Mobile Menu Btn -->
-            <button id="mobile-menu-btn" class="md:hidden text-white transition-colors duration-500 focus:outline-none relative z-50 drop-shadow-md">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-            </button>
-        </div>
-    </nav>
+  <!-- PAGE TRANSITION CURTAIN -->
+  <div id="page-transition-curtain" class="fixed inset-0 z-[95] bg-obsidian pointer-events-none" style="clip-path: inset(100% 0% 0% 0%);"></div>
 
-    <!-- MOBILE MENU OVERLAY -->
-    <div id="mobile-menu" class="fixed inset-0 bg-brandDark/95 backdrop-blur-md z-40 flex flex-col justify-center items-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="flex flex-col space-y-8 text-center">
-            <a href="index.html" class="font-heading text-4xl uppercase tracking-widest text-white hover:text-brandSage transition-colors">Home</a>
-            <a href="index.html#about" class="font-heading text-4xl uppercase tracking-widest text-white hover:text-brandSage transition-colors">About</a>
-            <a href="index.html#services" class="font-heading text-4xl uppercase tracking-widest text-white hover:text-brandSage transition-colors">Services</a>
-            <a href="projects.html" class="font-heading text-4xl uppercase tracking-widest text-brandSage transition-colors">Works</a>
-        </div>
+  <!-- TRANSPARENT MINIMALIST NAVBAR -->
+  <nav id="smart-navbar" class="fixed top-0 left-0 right-0 z-50 py-5 md:py-7">
+    <div class="max-w-[1380px] mx-auto px-6 md:px-12 flex items-center justify-between">
+      <a href="index.html" aria-label="Inspirasitek Home" class="flex items-center">
+        <img id="nav-logo" src="assets/logo_inspirasitek.png" alt="Inspirasitek Logo" class="h-14 sm:h-16 md:h-20 w-auto object-contain drop-shadow-sm hover:scale-105" style="filter: brightness(0) invert(1);" />
+      </a>
+      <div class="hidden md:flex items-center gap-11">
+        <a href="index.html" class="nav-adaptive editorial-link text-xs font-medium uppercase tracking-[0.24em] text-travertine">Home</a>
+        <a href="index.html#philosophy" class="nav-adaptive editorial-link text-xs font-medium uppercase tracking-[0.24em] text-travertine">Philosophy</a>
+        <a href="projects.html" class="nav-adaptive editorial-link active text-xs font-medium uppercase tracking-[0.24em] text-travertine">Works</a>
+        <a href="index.html#services" class="nav-adaptive editorial-link text-xs font-medium uppercase tracking-[0.24em] text-travertine">Services</a>
+        <a href="index.html#contact" class="nav-adaptive editorial-link text-xs font-medium uppercase tracking-[0.24em] text-travertine">Contact</a>
+      </div>
+      <button id="mobile-menu-toggle" aria-label="Open menu" class="md:hidden w-12 h-12 rounded-full border border-travertine/30 flex items-center justify-center text-travertine">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </nav>
 
-    <!-- CAROUSEL HIGHLIGHT SECTION (Theme: dark) -->
-    <header id="highlight-hero" data-theme="dark" class="relative h-screen w-full overflow-hidden bg-brandDark">
-        
-        <!-- CAROUSEL SLIDES (5 Best Projects) -->
-        <!-- Slide 1 -->
-        <div class="carousel-slide active">
-            <img src="assets/ct_home/CT_1.png" class="carousel-img" alt="Nusa Dua Estate">
-            <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-black/20 to-black/40"></div>
-            <div class="absolute bottom-20 md:bottom-32 left-6 sm:left-12 max-w-[1200px] z-20">
-                <div class="carousel-text">
-                    <span class="block font-heading text-xs md:text-sm uppercase tracking-[0.3em] text-brandSage mb-4">Highlight Project 01</span>
-                    <h2 class="text-5xl sm:text-6xl md:text-8xl font-heading font-light uppercase text-white tracking-wide leading-none mb-2">
-                        CT's <span class="font-medium text-brandCream">Home.</span>
-                    </h2>
-                    <p class="text-white/80 text-sm md:text-base tracking-widest uppercase mt-4">Nusa Dua, Bali | Residential Luxury</p>
-                </div>
-            </div>
+  <!-- MOBILE DRAWER -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[60] bg-obsidian/98 backdrop-blur-lg flex flex-col justify-between p-8 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="flex items-center justify-between">
+      <img src="assets/logo_inspirasitek.png" alt="Inspirasitek" class="h-14 w-auto object-contain" style="filter: brightness(0) invert(1);" />
+      <button id="mobile-menu-close" aria-label="Close menu" class="w-12 h-12 rounded-full border border-hairlineDark text-travertine flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex flex-col gap-6">
+      <a href="index.html" class="font-display text-5xl text-travertine/80 font-light">Home</a>
+      <a href="index.html#philosophy" class="font-display text-5xl text-travertine/80 font-light">Philosophy</a>
+      <a href="projects.html" class="font-display text-5xl text-travertine font-light">Our Works</a>
+      <a href="index.html#services" class="font-display text-5xl text-travertine/80 font-light">Services</a>
+    </div>
+    <p class="text-xs uppercase tracking-[0.22em] text-mutedDark">Seminyak, Bali • +62 812 3456 7890</p>
+  </div>
+
+  <!-- SPOTLIGHT ARCHIVE HERO -->
+  <header data-theme="dark" class="relative w-full min-h-[700px] h-[88vh] bg-obsidian text-travertine flex flex-col justify-end overflow-hidden">
+    <img id="spotlight-img" src="assets/ct_home/CT_1.png" alt="CT's Home Spotlight" data-parallax-img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500" />
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/60 via-obsidian/20 to-obsidian/90 z-10"></div>
+
+    <div class="relative z-20 max-w-[1380px] mx-auto w-full px-6 md:px-12 pb-16 pt-28">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <div>
+          <span id="spotlight-idx" class="hero-fade inline-block text-xs font-semibold uppercase tracking-[0.3em] text-sage">HIGHLIGHT ARCHIVE 01 / 03</span>
+          <h1 id="spotlight-title" class="font-display text-6xl sm:text-8xl font-light text-travertine leading-none mt-3">
+            <span class="block overflow-hidden"><span class="hero-line-inner block">CT's <span class="italic text-linen">Home.</span></span></span>
+          </h1>
+          <div id="spotlight-meta" class="hero-fade flex flex-wrap items-center gap-5 mt-6 text-xs uppercase tracking-[0.2em] text-mutedDark">
+            <span>Seminyak, Bali</span>
+            <span class="w-1 h-1 rounded-full bg-brass"></span>
+            <span>Residential Luxury</span>
+            <span class="w-1 h-1 rounded-full bg-brass"></span>
+            <span>420 SQM • 2026</span>
+          </div>
         </div>
-        <!-- Slide 2 -->
-        <div class="carousel-slide">
-            <!-- Ganti src dengan gambar highlight ke-2 Anda -->
-            <img src="assets/ct_home/CT_2.png" class="carousel-img" alt="The Canopy">
-            <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-black/20 to-black/40"></div>
-            <div class="absolute bottom-20 md:bottom-32 left-6 sm:left-12 max-w-[1200px] z-20">
-                <div class="carousel-text">
-                    <span class="block font-heading text-xs md:text-sm uppercase tracking-[0.3em] text-brandSage mb-4">Highlight Project 02</span>
-                    <h2 class="text-5xl sm:text-6xl md:text-8xl font-heading font-light uppercase text-white tracking-wide leading-none mb-2">
-                        The <span class="font-medium text-brandCream">Canopy.</span>
-                    </h2>
-                    <p class="text-white/80 text-sm md:text-base tracking-widest uppercase mt-4">Jimbaran, Bali | Hospitality</p>
-                </div>
-            </div>
+        <div class="hero-fade flex items-center gap-3">
+          <a id="spotlight-link" href="CT_Home.html" class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-travertine hover:bg-brass hover:text-travertine transition-colors text-obsidian text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
+            <span>Explore Case Study</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </a>
+          <button id="spot-prev" aria-label="Previous highlight" class="w-12 h-12 rounded-full border border-travertine/25 hover:border-brass hover:bg-brass transition-colors flex items-center justify-center text-travertine cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="spot-next" aria-label="Next highlight" class="w-12 h-12 rounded-full border border-travertine/25 hover:border-brass hover:bg-brass transition-colors flex items-center justify-center text-travertine cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
         </div>
-        <!-- Slide 3 -->
-        <div class="carousel-slide">
-            <img src="assets/ct_home/CT_3.png" class="carousel-img" alt="Grand Pavilion">
-            <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-black/20 to-black/40"></div>
-            <div class="absolute bottom-20 md:bottom-32 left-6 sm:left-12 max-w-[1200px] z-20">
-                <div class="carousel-text">
-                    <span class="block font-heading text-xs md:text-sm uppercase tracking-[0.3em] text-brandSage mb-4">Highlight Project 03</span>
-                    <h2 class="text-5xl sm:text-6xl md:text-8xl font-heading font-light uppercase text-white tracking-wide leading-none mb-2">
-                        Grand <span class="font-medium text-brandCream">Pavilion.</span>
-                    </h2>
-                    <p class="text-white/80 text-sm md:text-base tracking-widest uppercase mt-4">Uluwatu, Bali | Commercial</p>
-                </div>
-            </div>
-        </div>
-        <!-- Slide 4 -->
-        <div class="carousel-slide">
-            <img src="assets/portfolio_1.jpg" class="carousel-img" alt="Villa Kamala">
-            <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-black/20 to-black/40"></div>
-            <div class="absolute bottom-20 md:bottom-32 left-6 sm:left-12 max-w-[1200px] z-20">
-                <div class="carousel-text">
-                    <span class="block font-heading text-xs md:text-sm uppercase tracking-[0.3em] text-brandSage mb-4">Highlight Project 04</span>
-                    <h2 class="text-5xl sm:text-6xl md:text-8xl font-heading font-light uppercase text-white tracking-wide leading-none mb-2">
-                        Villa <span class="font-medium text-brandCream">Kamala.</span>
-                    </h2>
-                    <p class="text-white/80 text-sm md:text-base tracking-widest uppercase mt-4">Seminyak, Bali | Private Residential</p>
-                </div>
-            </div>
-        </div>
-        <!-- Slide 5 -->
-        <div class="carousel-slide">
-            <img src="assets/portfolio_2.jpg" class="carousel-img" alt="Suara Retreat">
-            <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-black/20 to-black/40"></div>
-            <div class="absolute bottom-20 md:bottom-32 left-6 sm:left-12 max-w-[1200px] z-20">
-                <div class="carousel-text">
-                    <span class="block font-heading text-xs md:text-sm uppercase tracking-[0.3em] text-brandSage mb-4">Highlight Project 05</span>
-                    <h2 class="text-5xl sm:text-6xl md:text-8xl font-heading font-light uppercase text-white tracking-wide leading-none mb-2">
-                        Suara <span class="font-medium text-brandCream">Retreat.</span>
-                    </h2>
-                    <p class="text-white/80 text-sm md:text-base tracking-widest uppercase mt-4">Ubud, Bali | Boutique Resort</p>
-                </div>
-            </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ARCHIVE FILTER & FULL WORKS GRID -->
+  <section data-theme="light" class="py-24 px-6 md:px-12 bg-travertine">
+    <div class="max-w-[1380px] mx-auto">
+      <div data-glide-up class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-hairlineLight mb-14">
+        <div>
+          <span class="text-xs uppercase tracking-[0.28em] text-sage font-semibold">COMPLETE ARCHIVE</span>
+          <h2 class="font-display text-5xl sm:text-6xl font-light text-teak mt-2">Explore Our <span class="italic">Works.</span></h2>
         </div>
 
-        <!-- CAROUSEL CONTROLS (Next/Prev Buttons) -->
-        <div class="absolute bottom-10 md:bottom-20 right-6 sm:right-12 z-30 flex gap-4">
-            <button id="btn-prev" class="w-12 h-12 flex items-center justify-center rounded-full border border-white/30 text-white hover:bg-white hover:text-brandDark transition-colors duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M15 19l-7-7 7-7"></path></svg>
-            </button>
-            <button id="btn-next" class="w-12 h-12 flex items-center justify-center rounded-full border border-white/30 text-white hover:bg-white hover:text-brandDark transition-colors duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
-            </button>
+        <div class="flex flex-wrap items-center gap-3" id="archive-filters">
+          <button type="button" data-filter="all" class="filter-pill is-active px-5 py-2.5 rounded-full border border-hairlineLight text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer">All Projects (08)</button>
+          <button type="button" data-filter="residential" class="filter-pill px-5 py-2.5 rounded-full border border-hairlineLight text-mutedLight hover:border-teak text-xs font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer">Residential (04)</button>
+          <button type="button" data-filter="commercial" class="filter-pill px-5 py-2.5 rounded-full border border-hairlineLight text-mutedLight hover:border-teak text-xs font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer">Commercial (02)</button>
+          <button type="button" data-filter="ongoing" class="filter-pill px-5 py-2.5 rounded-full border border-hairlineLight text-mutedLight hover:border-teak text-xs font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer">Ongoing (02)</button>
         </div>
-        
-        <!-- Scroll Down Indicator -->
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 hidden md:block">
-            <div class="w-[1px] h-16 bg-white/20 relative overflow-hidden">
-                <div class="w-full h-full bg-white absolute top-0 left-0 animate-[scrollDown_2s_ease-in-out_infinite]"></div>
+      </div>
+
+      <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-20">
+        <!-- 01 -->
+        <a href="CT_Home.html" data-cat="residential" class="archive-item work-card block group cursor-pointer">
+          <div data-curtain-reveal class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
+            <img src="assets/ct_home/CT_1.png" alt="CT's Home" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">01 / RESIDENTIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">CT's Home</h3>
             </div>
-        </div>
-        <style>@keyframes scrollDown { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }</style>
-    </header>
-
-    <!-- MAIN WORKS SECTION (Theme: light) -->
-    <section data-theme="light" class="pt-32 w-full max-w-[1400px] mx-auto px-6 sm:px-12 relative z-10">
-        
-        <!-- HEADER TEXT DENGAN ASCEND ANIMATION -->
-        <div class="mb-16">
-            <span class="ascend-right block font-heading text-sm uppercase tracking-[0.2em] text-brandSage font-medium mb-4">Selected Archives</span>
-            <!-- Ascend Right (Dari Kiri ke Kanan) -->
-            <h1 class="ascend-right text-5xl sm:text-6xl md:text-[5.5rem] font-heading font-light uppercase tracking-tight text-brandBrown mb-16">
-                Explore <span class="font-medium">Our Works.</span>
-            </h1>
-
-            <!-- FILTER CATEGORIES (Ascend Left - Dari Kanan ke Kiri) -->
-            <div id="portfolio-filters" class="ascend-left flex flex-wrap gap-8 font-heading text-sm md:text-base tracking-[0.15em] uppercase border-b border-brandBrown/20 pb-4">
-                <button data-filter="all" class="filter-btn text-brandBrown font-medium border-b-2 border-brandBrown pb-4 -mb-[17px] uppercase tracking-[0.15em]">All Projects</button>
-                <button data-filter="residential" class="filter-btn text-brandBrown/50 hover:text-brandBrown transition-colors pb-4 uppercase tracking-[0.15em]">Residential</button>
-                <button data-filter="commercial" class="filter-btn text-brandBrown/50 hover:text-brandBrown transition-colors pb-4 uppercase tracking-[0.15em]">Commercial</button>
-                <button data-filter="ongoing" class="filter-btn text-brandBrown/50 hover:text-brandBrown transition-colors pb-4 uppercase tracking-[0.15em]">Ongoing</button>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Seminyak, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">Completed • 2026</p>
             </div>
-        </div>
+          </div>
+        </a>
 
-<!-- SMART ZIG-ZAG PORTFOLIO GRID (HTML MURNI) -->
-        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-y-20 md:gap-y-16 md:gap-x-12 lg:gap-x-20 items-start mt-12">            
-            <!-- PROJECT 1 -->
-            <div class="project-item w-full" data-category="residential">
-                <a href="CT_Home.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
-                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
-                    <img src="assets/ct_home/CT_1.png" alt="Nusa Dua Estate" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
-                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">CT's Home</h3>
-                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Nusa Dua | Residential</p>
-                    </div>
-                </a>
-                <div class="md:hidden mt-5 ascend-right">
-                    <h3 class="font-heading text-2xl text-brandBrown uppercase">Nusa Dua Estate</h3>
-                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Nusa Dua | Residential</p>
-                </div>
+        <!-- 02 -->
+        <a href="project_detail.html" data-cat="commercial" class="archive-item work-card md:mt-20 block group cursor-pointer">
+          <div data-curtain-reveal class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
+            <img src="assets/ct_home/CT_3.png" alt="Suara Retreat" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">02 / HOSPITALITY</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Suara Retreat</h3>
             </div>
-
-            <!-- PROJECT 2 -->
-            <div class="project-item w-full" data-category="commercial">
-                <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
-                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
-                    <img src="assets/ct_home/CT_2.png" alt="The Canopy" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
-                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">The Canopy</h3>
-                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Jimbaran | Commercial</p>
-                    </div>
-                </a>
-                <div class="md:hidden mt-5 ascend-right">
-                    <h3 class="font-heading text-2xl text-brandBrown uppercase">The Canopy</h3>
-                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Jimbaran | Commercial</p>
-                </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Ubud, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">Completed • 2025</p>
             </div>
+          </div>
+        </a>
 
-            <!-- PROJECT 3 -->
-            <div class="project-item w-full" data-category="commercial">
-                <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
-                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
-                    <img src="assets/ct_home/CT_3.png" alt="Grand Pavilion" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
-                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">Grand Pavilion</h3>
-                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Uluwatu | Commercial</p>
-                    </div>
-                </a>
-                <div class="md:hidden mt-5 ascend-right">
-                    <h3 class="font-heading text-2xl text-brandBrown uppercase">Grand Pavilion</h3>
-                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Uluwatu | Commercial</p>
-                </div>
+        <!-- 03 -->
+        <a href="project_detail.html" data-cat="residential" class="archive-item work-card block group cursor-pointer">
+          <div data-curtain-reveal class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1400" alt="Villa Kamala" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">03 / RESIDENTIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Villa Kamala</h3>
             </div>
-
-            <!-- PROJECT 4 -->
-            <div class="project-item w-full" data-category="residential">
-                <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
-                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
-                    <img src="assets/portfolio_1.jpg" alt="Villa Kamala" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
-                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">Villa Kamala</h3>
-                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Seminyak | Residential</p>
-                    </div>
-                </a>
-                <div class="md:hidden mt-5 ascend-right">
-                    <h3 class="font-heading text-2xl text-brandBrown uppercase">Villa Kamala</h3>
-                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Seminyak | Residential</p>
-                </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Seminyak, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">Completed • 2024</p>
             </div>
+          </div>
+        </a>
 
-            <!-- PROJECT 5 -->
-            <div class="project-item w-full" data-category="commercial">
-                <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
-                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
-                    <img src="assets/portfolio_3.jpg" alt="Breeze Loft" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
-                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">Breeze Loft</h3>
-                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Canggu | Commercial</p>
-                    </div>
-                </a>
-                <div class="md:hidden mt-5 ascend-right">
-                    <h3 class="font-heading text-2xl text-brandBrown uppercase">Breeze Loft</h3>
-                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Canggu | Commercial</p>
-                </div>
+        <!-- 04 Ongoing -->
+        <a href="project_detail.html" data-cat="ongoing" class="archive-item work-card md:mt-20 block group cursor-pointer">
+          <div data-curtain-reveal class="relative aspect-[4/3] overflow-hidden rounded-xl bg-linen">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200" alt="Grand Pavilion" class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-brass text-travertine text-[10px] font-semibold uppercase tracking-[0.22em]">Ongoing Build</span>
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass">04 / ONGOING • COMMERCIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Grand Pavilion</h3>
             </div>
-
-            <!-- PROJECT 6 -->
-            <div class="project-item w-full" data-category="ongoing">
-                <a href="project_detail.html" class="project-card square-wipe block w-full shadow-xl rounded-sm group relative bg-brandBrown/5 flex items-center justify-center transition-all duration-700">
-                    <span class="absolute font-heading text-brandBrown/30 tracking-widest uppercase text-sm">Image Archive</span>
-                    <!-- Jika gambar kosong, opacity-0 dan biarkan class placeholder bekerja -->
-                    <img src="assets/portfolio_2.jpg" alt="Suara Retreat" class="project-img-inner absolute inset-0 w-full h-full object-cover z-10">
-                    <div class="hidden md:flex project-overlay absolute inset-0 bg-brandBrown/70 flex-col justify-end p-8 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        <h3 class="font-heading text-3xl text-white font-medium uppercase tracking-wide">Suara Retreat</h3>
-                        <p class="font-body text-white/80 text-sm mt-2 tracking-wider uppercase">Ubud | Ongoing</p>
-                    </div>
-                </a>
-                <div class="md:hidden mt-5 ascend-right">
-                    <h3 class="font-heading text-2xl text-brandBrown uppercase">Suara Retreat</h3>
-                    <p class="text-brandSage text-xs tracking-widest uppercase mt-1">Ubud | Ongoing</p>
-                </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Uluwatu, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">Est. 2026</p>
             </div>
+          </div>
+        </a>
 
-        </div>
-
-        <!-- Load More Button -->
-        <div class="flex justify-center mt-24 md:mt-32 border-t border-brandBrown/20 pt-16 pb-32">
-            <button id="load-more-btn" class="inline-flex items-center gap-3 px-10 py-4 bg-brandBrown text-brandCream font-medium text-xs tracking-[0.2em] uppercase hover:bg-brandSage hover:text-white transition-colors duration-300 rounded-full shadow-lg">
-                Load More Archives
-            </button>
-        </div>
-    </section>
-
-    <!-- FOOTER (Sama seperti Home) -->
-    <footer data-theme="dark" class="bg-brandDark text-brandCream pt-32 pb-8 w-full relative z-10">
-        <div class="max-w-[1400px] mx-auto px-6 sm:px-12">
-            <div class="flex flex-col lg:flex-row justify-between items-start gap-20 lg:gap-12 mb-32 md:mb-48">
-                <div class="w-full lg:w-4/12 flex flex-col justify-between h-full ascend-right">
-                    <p class="font-light text-brandCream/80 text-lg md:text-xl max-w-sm mb-16 md:mb-32 leading-relaxed">
-                        Partner with us for an exceptional design journey, from initial vision to final construction.
-                    </p>
-                    <div class="space-y-4 font-light text-brandCream/90 text-sm md:text-base tracking-wide">
-                        <a href="https://wa.me/6281234567890" class="block hover:text-brandSage transition-colors">+62 812 3456 7890</a>
-                        <a href="mailto:info@inspirasitek.com" class="block hover:text-brandSage transition-colors">info@inspirasitek.com</a>
-                        <p class="pt-6 text-brandCream/60">Jl. Raya Seminyak No. 99<br>Kuta, Bali, Indonesia</p>
-                    </div>
-                </div>
-                <div class="w-full lg:w-7/12 flex flex-col items-start ascend-left">
-                    <h2 class="font-heading text-6xl sm:text-7xl md:text-[7.5rem] font-light tracking-tight text-white leading-[1] mb-12 lg:mb-16">
-                        Start Your<br>Project.
-                    </h2>
-                    <div class="flex flex-wrap gap-4 w-full">
-                        <a href="mailto:info@inspirasitek.com" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-brandDark font-medium text-xs tracking-[0.15em] uppercase hover:bg-brandSage hover:text-white transition-colors rounded-full">
-                            Contact Us
-                        </a>
-                    </div>
-                </div>
+        <!-- 05 -->
+        <a href="CT_Home.html" data-cat="residential" class="archive-item work-card block group cursor-pointer">
+          <div data-curtain-reveal class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
+            <img src="assets/ct_home/CT_2.png" alt="Nusa Dua Estate" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">05 / RESIDENTIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Nusa Dua Estate</h3>
             </div>
-            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] sm:text-xs font-light text-brandCream/40 tracking-[0.2em] uppercase ascend-right">
-                <p>&copy; 2026 INSPIRASITEK STUDIO. ALL RIGHTS RESERVED.</p>
-                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Nusa Dua, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">Completed • 2025</p>
             </div>
-        </div>
-    </footer>
+          </div>
+        </a>
 
-    <!-- STICKY WHATSAPP BUTTON -->
-    <a href="https://wa.me/6281234567890" target="_blank" class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 group">
-        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.031 0C5.385 0 0 5.388 0 12.037c0 2.112.553 4.186 1.597 5.998L.1 23.996l6.113-1.603a12.034 12.034 0 005.818 1.498c6.645 0 12.032-5.388 12.032-12.037C24.063 5.388 18.676 0 12.031 0zm-.008 21.84c-1.785 0-3.535-.48-5.074-1.39l-.364-.216-3.77 1.002.997-3.676-.237-.376A9.972 9.972 0 012.062 12.03c0-5.513 4.488-10.005 10.001-10.005 5.515 0 10.003 4.492 10.003 10.005 0 5.512-4.488 10.004-10.003 10.004h-.032zm5.492-7.502c-.302-.151-1.784-.881-2.061-.98-.277-.1-.479-.151-.681.151-.2.302-.781.98-.957 1.18-.176.202-.353.227-.655.076-1.503-.761-2.73-1.637-3.79-3.411-.176-.302-.018-.465.133-.616.135-.135.303-.353.454-.53.151-.176.202-.301.302-.503.101-.202.051-.377-.025-.529-.076-.151-.681-1.637-.933-2.242-.246-.593-.496-.513-.681-.522-.176-.008-.378-.008-.58-.008-.202 0-.529.076-.807.378-.277.302-1.059 1.034-1.059 2.518 0 1.484 1.084 2.919 1.235 3.12.151.202 2.128 3.245 5.155 4.547.72.311 1.28.497 1.718.636.723.23 1.381.197 1.902.119.585-.088 1.784-.73 2.036-1.435.252-.705.252-1.31.176-1.436-.075-.126-.277-.202-.579-.353z"/></svg>
-    </a>
+        <!-- 06 -->
+        <a href="project_detail.html" data-cat="commercial" class="archive-item work-card md:mt-20 block group cursor-pointer">
+          <div data-curtain-reveal class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
+            <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1200" alt="The Canopy" class="w-full h-full object-cover" />
+          </div>
+          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">06 / COMMERCIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">The Canopy</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Jimbaran, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">Completed • 2024</p>
+            </div>
+          </div>
+        </a>
 
-    <!-- JAVASCRIPT -->
-    <script>
-        // 1. Lenis Smooth Scroll
-        const lenis = new Lenis({ duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smooth: true });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
+        <!-- 07 -->
+        <a href="project_detail.html" data-cat="residential" data-extra="true" class="archive-item hidden work-card block group cursor-pointer">
+          <div class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" alt="Niyata Residence" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">07 / RESIDENTIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Niyata Residence</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Pererenan, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">Completed • 2024</p>
+            </div>
+          </div>
+        </a>
 
-        // 2. Preloader Split Reveal (Layar Terbelah Kiri-Kanan)
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.body.classList.add('loaded'); // Memicu CSS panel terbelah
-                setTimeout(() => {
-                    document.getElementById('preloader').style.display = 'none';
-                }, 1200); // Hapus preloader dari DOM setelah animasi belah selesai
-            }, 800); 
-        });
+        <!-- 08 -->
+        <a href="CT_Home.html" data-cat="ongoing" data-extra="true" class="archive-item hidden work-card md:mt-20 block group cursor-pointer">
+          <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-linen">
+            <img src="assets/ct_home/CT_5.png" alt="Sanur Courtyard" class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-brass text-travertine text-[10px] font-semibold uppercase tracking-[0.22em]">Ongoing Build</span>
+          </div>
+          <div class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass">08 / ONGOING • RESIDENTIAL</span>
+              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Sanur Courtyard</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Sanur, Bali</p>
+              <p class="text-xs text-mutedLight mt-1">Est. 2026</p>
+            </div>
+          </div>
+        </a>
+      </div>
 
-        // 3. Carousel Logic (Dengan Tombol Manual & Auto-Play)
-        const slides = document.querySelectorAll('.carousel-slide');
-        const btnPrev = document.getElementById('btn-prev');
-        const btnNext = document.getElementById('btn-next');
-        let currentSlide = 0;
-        let slideInterval;
+      <div data-glide-up class="mt-20 pt-10 border-t border-hairlineLight flex justify-center">
+        <button id="load-more-btn" type="button" class="px-9 py-4 rounded-full bg-teak hover:bg-brass transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.22em] cursor-pointer">
+          Load More Archives (02 Remaining)
+        </button>
+      </div>
+    </div>
+  </section>
 
-        function goToSlide(index) {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (index + slides.length) % slides.length;
-            slides[currentSlide].classList.add('active');
-            resetInterval(); // Ulangi timer auto-play saat dipencet manual
-        }
-        function nextSlide() { goToSlide(currentSlide + 1); }
-        function prevSlide() { goToSlide(currentSlide - 1); }
-        
-        btnNext.addEventListener('click', nextSlide);
-        btnPrev.addEventListener('click', prevSlide);
+  <!-- FOOTER -->
+  <footer data-theme="dark" class="bg-obsidian text-travertine py-20 px-6 md:px-12 border-t border-hairlineDark">
+    <div class="max-w-[1380px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-10" data-glide-up>
+      <div>
+        <span class="text-xs uppercase tracking-[0.28em] text-sage font-semibold">HAVE A SITE IN MIND?</span>
+        <h2 class="font-display text-5xl sm:text-6xl font-light text-travertine mt-2">Start Your <span class="italic text-linen">Project.</span></h2>
+      </div>
+      <a href="mailto:info@inspirasitek.com" class="px-8 py-4 rounded-full bg-brass hover:bg-umber transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
+        Contact Studio ↗
+      </a>
+    </div>
+  </footer>
 
-        function resetInterval() {
-            clearInterval(slideInterval);
-            slideInterval = setInterval(nextSlide, 5000); // Ganti tiap 5 detik
-        }
-        resetInterval(); // Mulai auto-play saat pertama kali
+  <script src="assets/motion.js"></script>
+  <script>
+    const highlights = [
+      { idx: 'HIGHLIGHT ARCHIVE 01 / 03', title: `CT's <span class="italic text-linen">Home.</span>`, meta: ['Seminyak, Bali', 'Residential Luxury', '420 SQM • 2026'], img: 'assets/ct_home/CT_1.png', href: 'CT_Home.html' },
+      { idx: 'HIGHLIGHT ARCHIVE 02 / 03', title: `Villa <span class="italic text-linen">Kamala.</span>`, meta: ['Seminyak, Bali', 'Private Residence', '450 SQM • 2024'], img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920', href: 'project_detail.html' },
+      { idx: 'HIGHLIGHT ARCHIVE 03 / 03', title: `Suara <span class="italic text-linen">Retreat.</span>`, meta: ['Ubud, Bali', 'Boutique Resort', '680 SQM • 2025'], img: 'assets/ct_home/CT_3.png', href: 'project_detail.html' }
+    ];
+    let spotIdx = 0;
+    const spotImg = document.getElementById('spotlight-img');
+    const spotLabel = document.getElementById('spotlight-idx');
+    const spotTitle = document.getElementById('spotlight-title');
+    const spotMeta = document.getElementById('spotlight-meta');
+    const spotLink = document.getElementById('spotlight-link');
 
-        // 4. Navbar Logic & Theme Observer (Ganti warna teks navbar)
-        let lastScroll = 0;
-        const navbar = document.getElementById('navbar');
-        lenis.on('scroll', (e) => {
-            const currentScroll = e.animatedScroll;
-            if (currentScroll > lastScroll && currentScroll > 100) navbar.classList.add('nav-hidden');
-            else if (currentScroll < lastScroll) navbar.classList.remove('nav-hidden');
-            lastScroll = currentScroll;
-        });
+    function setSpot(n) {
+      spotIdx = (n + highlights.length) % highlights.length;
+      const h = highlights[spotIdx];
+      spotImg.style.opacity = '0.25';
+      setTimeout(() => {
+        spotImg.src = h.img;
+        spotLabel.textContent = h.idx;
+        spotTitle.innerHTML = h.title;
+        spotMeta.innerHTML = `<span>${h.meta[0]}</span><span class="w-1 h-1 rounded-full bg-brass"></span><span>${h.meta[1]}</span><span class="w-1 h-1 rounded-full bg-brass"></span><span>${h.meta[2]}</span>`;
+        spotLink.href = h.href;
+        spotImg.style.opacity = '1';
+      }, 200);
+    }
+    document.getElementById('spot-next').addEventListener('click', () => setSpot(spotIdx + 1));
+    document.getElementById('spot-prev').addEventListener('click', () => setSpot(spotIdx - 1));
 
-        const themeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const theme = entry.target.getAttribute('data-theme');
-                    const navLinks = document.querySelectorAll('.nav-link');
-                    const navLogo = document.getElementById('nav-logo');
-                    const menuBtn = document.getElementById('mobile-menu-btn');
+    let expanded = false;
+    let activeFilter = 'all';
+    const items = document.querySelectorAll('.archive-item');
+    const pills = document.querySelectorAll('.filter-pill');
+    const loadBtn = document.getElementById('load-more-btn');
 
-                    if (theme === 'light') {
-                        navLinks.forEach(link => { link.classList.remove('text-white'); link.classList.add('text-brandBrown'); });
-                        navLogo.style.filter = 'brightness(0)'; 
-                        menuBtn.classList.remove('text-white'); menuBtn.classList.add('text-brandBrown');
-                    } else {
-                        navLinks.forEach(link => { link.classList.remove('text-brandBrown'); link.classList.add('text-white'); });
-                        navLogo.style.filter = 'brightness(0) invert(1)'; 
-                        menuBtn.classList.remove('text-brandBrown'); menuBtn.classList.add('text-white');
-                    }
-                }
-            });
-        }, { rootMargin: '-10% 0px -85% 0px' }); 
-        document.querySelectorAll('section, header, footer').forEach(sec => { if (sec.hasAttribute('data-theme')) themeObserver.observe(sec); });
+    function renderGrid() {
+      items.forEach((item) => {
+        const match = activeFilter === 'all' || item.dataset.cat === activeFilter;
+        const isExtra = item.dataset.extra === 'true';
+        const show = match && (expanded || !isExtra || activeFilter !== 'all');
+        item.classList.toggle('hidden', !show);
+      });
+      loadBtn.style.display = expanded || activeFilter !== 'all' ? 'none' : 'inline-flex';
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }
 
-// 5. Scroll Animations (Wipe & Ascend) dengan Efek STAGGER (Satu per satu)
-        let animDelayCounter = 0;
-        let animDelayTimer = null;
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('is-active'));
+        pill.classList.add('is-active');
+        activeFilter = pill.dataset.filter;
+        renderGrid();
+      });
+    });
 
-        const animObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Memberikan jeda 150ms antar elemen yang masuk layar bersamaan
-                    setTimeout(() => {
-                        entry.target.classList.add('active');
-                    }, animDelayCounter * 150); 
-                    
-                    animDelayCounter++;
-                    observer.unobserve(entry.target);
-                    
-                    // Reset antrean jika tidak ada elemen baru dalam 300ms
-                    clearTimeout(animDelayTimer);
-                    animDelayTimer = setTimeout(() => {
-                        animDelayCounter = 0;
-                    }, 300);
-                }
-            });
-        }, { root: null, rootMargin: '0px 0px -10% 0px', threshold: 0 }); // -10% agar animasi tertrigger sedikit di atas batas bawah layar
-        
-        // Daftarkan elemen statis di luar hero dan portfolio
-        document.querySelectorAll('.ascend-right, .ascend-left, .square-wipe').forEach(el => {
-            if (!el.closest('#highlight-hero') && !el.closest('.project-item')) animObserver.observe(el);
-        });
-
-        // 6. SMART PORTFOLIO FILTER & LOAD MORE LOGIC (Scroll-Triggered)
-        const projectItems = Array.from(document.querySelectorAll('.project-item'));
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const loadMoreBtn = document.getElementById('load-more-btn');
-        
-        let currentFilter = 'all';
-        let itemsToShow = 4; // Menampilkan 4 awal
-        const itemsToLoad = 2; // Menambah 2 per klik Load More
-
-function renderProjects() {
-            const filtered = projectItems.filter(item => currentFilter === 'all' || item.getAttribute('data-category') === currentFilter);
-
-            // Sembunyikan semua container proyek terlebih dahulu
-            projectItems.forEach(item => {
-                item.style.display = 'none';
-                item.style.opacity = '0';
-                item.style.transform = 'translateY(20px)';
-                
-                // Bersihkan margin setiap kali difilter agar tidak error
-                item.classList.remove('md:mt-32', 'md:mt-0'); 
-            });
-
-            let visibleCount = 0;
-            filtered.forEach((item, index) => {
-                if (index < itemsToShow) {
-                    item.style.display = 'block';
-                    
-                    const card = item.querySelector('.project-card');
-                    
-                    // 1. Buat SEMUA proyek memiliki ukuran yang SAMA (Persegi)
-                    card.classList.remove('aspect-[4/3]', 'aspect-[2/3]', 'aspect-[4/5]');
-                    card.classList.add('aspect-square'); // (Bisa diganti 'aspect-[4/5]' jika ingin sedikit lebih tinggi/potret)
-
-                    // 2. Logic Layout Jajar Genjang (Staggered Offset)
-                    if (index % 2 !== 0) {
-                        // Jika index ganjil (artinya dia ada di Kolom Kanan pada layar desktop), dorong ke bawah
-                        item.classList.add('md:mt-32');
-                    } else {
-                        // Jika index genap (artinya Kolom Kiri), biarkan di atas
-                        item.classList.add('md:mt-0');
-                    }
-
-                    // SERAHKAN ANIMASI KEPADA SISTEM SCROLL
-                    const wipeEl = item.querySelector('.square-wipe');
-                    const textEl = item.querySelector('.ascend-right');
-                    
-                    if (wipeEl) {
-                        wipeEl.classList.remove('active'); 
-                        animObserver.observe(wipeEl); 
-                    }
-                    if (textEl) {
-                        textEl.classList.remove('active'); 
-                        animObserver.observe(textEl);
-                    }
-
-                    item.style.transition = 'all 0.4s ease';
-                    item.style.opacity = '1';
-                    item.style.transform = 'translateY(0)';
-                    
-                    visibleCount++;
-                }
-            });
-
-            if (visibleCount >= filtered.length) loadMoreBtn.style.display = 'none';
-            else loadMoreBtn.style.display = 'inline-flex';
-        }
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                filterBtns.forEach(b => {
-                    b.classList.remove('text-brandBrown', 'border-b-2', 'border-brandBrown', 'pb-4', '-mb-[17px]');
-                    b.classList.add('text-brandBrown/50', 'pb-4');
-                });
-                btn.classList.remove('text-brandBrown/50');
-                btn.classList.add('text-brandBrown', 'border-b-2', 'border-brandBrown', 'pb-4', '-mb-[17px]');
-
-                currentFilter = btn.getAttribute('data-filter');
-                itemsToShow = 4; // Reset kembali ke 4 item setiap pindah kategori
-                renderProjects();
-                lenis.scrollTo('#portfolio-filters', { offset: -100, duration: 1 });
-            });
-        });
-
-        loadMoreBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            itemsToShow += itemsToLoad;
-            renderProjects();
-        });
-
-        window.addEventListener('DOMContentLoaded', () => { renderProjects(); });
-        // Mobile Menu Button Function
-        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconPath = this.querySelector('path');
-            if(mobileMenu.classList.contains('opacity-0')) {
-                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
-                iconPath.setAttribute('d', 'M6 18L18 6M6 6l12 12');
-            } else {
-                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
-                iconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-            }
-        });
-    </script>
+    loadBtn.addEventListener('click', () => { expanded = true; renderGrid(); });
+  </script>
 </body>
 </html>

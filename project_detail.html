@@ -1,184 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Villa Kamala | Inspirasitek</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        heading: ['"Aristotelica Pro Condensed"', 'Oswald', 'sans-serif'],
-                        body: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brandBrown: '#4A2C11', 
-                        brandCream: '#F1E9D7', 
-                        brandSage: '#A8A375',  
-                        brandDark: '#2C2C2C'   
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Villa Kamala | Inspirasitek Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            travertine: '#F5EFE4',
+            linen: '#EBE2D2',
+            obsidian: '#171614',
+            charcoal: '#22201D',
+            teak: '#2C1A0E',
+            umber: '#4A2C11',
+            sage: '#7D7A52',
+            brass: '#A16207',
+            mutedLight: '#6B5A4C',
+            mutedDark: '#A89F91',
+            hairlineLight: '#D8CEC0',
+            hairlineDark: '#33302B',
+          }
         }
-    </script>
-
-    <style>
-        /* Modern Clip-Path Reveal (Efek Tirai Mewah) */
-        .clip-reveal {
-            clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-            transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
-        }
-        .clip-reveal.active {
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-        }
-
-        /* Basic Fade Up */
-        .reveal-up {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-up.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Navbar Transition */
-        #navbar {
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .nav-hidden {
-            transform: translateY(-100%);
-        }
-
-        /* Parallax Image Fix */
-        .parallax-bg {
-            background-attachment: fixed;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body { background: #F5EFE4; color: #2C1A0E; }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(rgba(74, 44, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 44, 17, 0.06) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+    [data-glide-up], [data-curtain-reveal], [data-stagger-item] { opacity: 0; }
+    #smart-navbar { background: transparent !important; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    #smart-navbar.nav-hidden { transform: translateY(-100%); }
+    #nav-logo { transition: filter 0.45s ease, transform 0.4s ease; }
+    .nav-adaptive { transition: color 0.4s ease; }
+    .editorial-link { position: relative; }
+    .editorial-link::after {
+      content: ""; position: absolute; left: 0; bottom: -5px; width: 100%; height: 1px;
+      background: currentColor; transform: scaleX(0); transform-origin: right;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editorial-link:hover::after, .editorial-link.active::after { transform: scaleX(1); transform-origin: left; }
+    .gallery-photo { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .gallery-photo:hover { transform: scale(1.03); }
+  </style>
+  <noscript><style>#split-preloader{display:none!important;}[data-glide-up],[data-curtain-reveal],[data-stagger-item]{opacity:1!important;}</style></noscript>
 </head>
-<body class="font-body text-brandBrown bg-brandCream antialiased overflow-x-hidden">
+<body class="font-sans antialiased bg-travertine text-teak overflow-x-clip selection:bg-brass selection:text-travertine">
 
-    <!-- NAVBAR -->
-    <nav id="navbar" class="fixed w-full z-50 top-0 py-8 transition-transform duration-500">
-        <div class="max-w-[1400px] mx-auto px-6 sm:px-12 flex justify-between items-center">
-            <a href="index.html" class="nav-link flex items-center">
-                <img src="logo_inspirasitek.png" alt="Inspirasitek Logo" class="h-8 md:h-10 w-auto object-contain brightness-0 invert drop-shadow-md">
-            </a>
-            <div class="hidden md:flex space-x-10 items-center">
-                <a href="index.html" class="nav-link text-sm font-medium uppercase tracking-widest text-white hover:underline underline-offset-8 drop-shadow-md">Home</a>
-                <a href="projects.html" class="nav-link text-sm font-medium uppercase tracking-widest text-white hover:underline underline-offset-8 drop-shadow-md">Back to Works</a>
-            </div>
+  <!-- DEEP OBSIDIAN SPLIT-REVEAL ARCHITECTURAL SPLASH SCREEN -->
+  <div id="split-preloader" class="fixed inset-0 z-[100] flex pointer-events-auto overflow-hidden">
+    <div class="split-panel-left flex-1 h-full bg-obsidian blueprint-grid border-r border-travertine/10"></div>
+    <div class="split-panel-right flex-1 h-full bg-obsidian blueprint-grid"></div>
+    <div class="preloader-center absolute inset-0 flex flex-col items-center justify-center z-10 px-6">
+      <div class="preloader-logo-wrap opacity-0 translate-y-4 flex flex-col items-center">
+        <img src="assets/logo_inspirasitek.png" alt="Inspirasitek" class="h-16 md:h-20 w-auto object-contain mb-5" style="filter: brightness(0) invert(1);" />
+        <p class="font-display text-3xl sm:text-4xl tracking-[0.3em] text-travertine font-light uppercase">VILLA KAMALA</p>
+        <div class="w-56 h-[1px] bg-travertine/15 mt-6 overflow-hidden">
+          <div class="preloader-progress w-full h-full bg-brass origin-left scale-x-0"></div>
         </div>
-    </nav>
-
-    <!-- PARALLAX HERO SECTION -->
-    <header class="relative h-screen w-full flex items-end pb-24 parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920');">
-        <!-- Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-black/20 to-black/30"></div>
-        
-        <div class="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-12">
-            <span class="reveal-up block font-heading text-sm uppercase tracking-[0.3em] text-brandCream mb-4">Seminyak, Bali</span>
-            <h1 class="reveal-up text-5xl md:text-8xl font-heading font-light uppercase text-white tracking-wide leading-none">
-                Villa <span class="font-medium">Kamala.</span>
-            </h1>
+        <div class="w-56 flex items-center justify-between mt-3 text-[10px] uppercase tracking-[0.28em] text-mutedDark font-medium">
+          <span>SEMINYAK, BALI</span>
+          <span id="preloader-counter" class="font-mono text-travertine">00%</span>
         </div>
-    </header>
+      </div>
+    </div>
+  </div>
 
-    <!-- PROJECT INFO METADATA -->
-    <section class="py-20 border-b border-brandBrown/20 w-full max-w-[1200px] mx-auto px-6 sm:px-12">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div class="reveal-up">
-                <p class="text-xs uppercase tracking-widest text-brandBrown/50 mb-2 font-medium">Client</p>
-                <p class="font-heading text-xl uppercase tracking-wide">Private Investor</p>
-            </div>
-            <div class="reveal-up delay-100">
-                <p class="text-xs uppercase tracking-widest text-brandBrown/50 mb-2 font-medium">Category</p>
-                <p class="font-heading text-xl uppercase tracking-wide">Residential</p>
-            </div>
-            <div class="reveal-up delay-200">
-                <p class="text-xs uppercase tracking-widest text-brandBrown/50 mb-2 font-medium">Area</p>
-                <p class="font-heading text-xl uppercase tracking-wide">450 SQM</p>
-            </div>
-            <div class="reveal-up delay-300">
-                <p class="text-xs uppercase tracking-widest text-brandBrown/50 mb-2 font-medium">Year</p>
-                <p class="font-heading text-xl uppercase tracking-wide">2024</p>
-            </div>
+  <!-- PAGE TRANSITION CURTAIN -->
+  <div id="page-transition-curtain" class="fixed inset-0 z-[95] bg-obsidian pointer-events-none" style="clip-path: inset(100% 0% 0% 0%);"></div>
+
+  <!-- TRANSPARENT MINIMALIST NAVBAR -->
+  <nav id="smart-navbar" class="fixed top-0 left-0 right-0 z-50 py-5 md:py-7">
+    <div class="max-w-[1380px] mx-auto px-6 md:px-12 flex items-center justify-between">
+      <a href="index.html" aria-label="Inspirasitek Home" class="flex items-center">
+        <img id="nav-logo" src="assets/logo_inspirasitek.png" alt="Inspirasitek Logo" class="h-14 sm:h-16 md:h-20 w-auto object-contain drop-shadow-sm hover:scale-105" style="filter: brightness(0) invert(1);" />
+      </a>
+      <div class="hidden md:flex items-center gap-11">
+        <a href="index.html" class="nav-adaptive editorial-link text-xs font-medium uppercase tracking-[0.24em] text-travertine">Home</a>
+        <a href="projects.html" class="nav-adaptive editorial-link active text-xs font-medium uppercase tracking-[0.24em] text-travertine">Back to Works</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header data-theme="dark" class="relative w-full min-h-[720px] h-[90vh] bg-obsidian text-travertine flex flex-col justify-end overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920" alt="Villa Kamala" data-parallax-img class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/60 via-obsidian/20 to-obsidian/90 z-10"></div>
+    <div class="relative z-20 max-w-[1380px] mx-auto w-full px-6 md:px-12 pb-16 pt-28">
+      <p class="hero-fade text-xs uppercase tracking-[0.28em] text-sage font-semibold mb-4">WORKS / RESIDENTIAL / 03</p>
+      <h1 class="font-display text-6xl sm:text-8xl font-light text-travertine leading-none">
+        <span class="block overflow-hidden"><span class="hero-line-inner block">Villa <span class="italic text-linen">Kamala.</span></span></span>
+      </h1>
+      <p class="hero-fade text-sm uppercase tracking-[0.25em] text-mutedDark mt-5">Seminyak, Bali • Tropical Modernist Villa</p>
+    </div>
+  </header>
+
+  <!-- SPEC LEDGER -->
+  <section data-theme="light" class="bg-linen/60 border-b border-hairlineLight px-6 md:px-12 py-12">
+    <div data-stagger-group class="max-w-[1380px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div data-stagger-item>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Client</p>
+        <p class="font-display text-2xl text-teak mt-1">Private Investor</p>
+      </div>
+      <div data-stagger-item class="md:border-l md:border-hairlineLight md:pl-8">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Category</p>
+        <p class="font-display text-2xl text-teak mt-1">Residential</p>
+      </div>
+      <div data-stagger-item class="md:border-l md:border-hairlineLight md:pl-8">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Floor Area</p>
+        <p class="font-display text-2xl text-teak mt-1">450 SQM</p>
+      </div>
+      <div data-stagger-item class="md:border-l md:border-hairlineLight md:pl-8">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Year</p>
+        <p class="font-display text-2xl text-teak mt-1">2024</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE DESCRIPTION -->
+  <section data-theme="light" class="py-24 px-6 md:px-12 max-w-[1060px] mx-auto text-center">
+    <h2 data-scrub-text class="font-display text-3xl sm:text-5xl font-light text-teak leading-[1.25]">
+      "Villa Kamala is a sanctuary of calm. We designed it to capture the essence of tropical living through a modern, minimalist lens—where boundaries between indoor and outdoor seamlessly dissolve."
+    </h2>
+  </section>
+
+  <!-- GALLERY -->
+  <section data-theme="light" class="pb-24 px-6 md:px-12">
+    <div class="max-w-[1380px] mx-auto space-y-10">
+      <div data-curtain-reveal class="aspect-[16/9] overflow-hidden rounded-xl bg-linen">
+        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1920" alt="Interior Villa" class="gallery-photo w-full h-full object-cover" />
+      </div>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div data-curtain-reveal class="aspect-[4/5] overflow-hidden rounded-xl bg-linen">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" alt="Detail 1" class="gallery-photo w-full h-full object-cover" />
         </div>
-    </section>
-
-    <!-- PROJECT DESCRIPTION -->
-    <section class="py-32 w-full max-w-[1000px] mx-auto px-6 sm:px-12 text-center">
-        <h2 class="reveal-up text-2xl md:text-4xl font-light text-brandBrown leading-relaxed">
-            "Villa Kamala is a sanctuary of calm. We designed it to capture the essence of tropical living through a modern, minimalist lens—where boundaries between indoor and outdoor seamlessly dissolve."
-        </h2>
-    </section>
-
-    <!-- GALLERY DENGAN EFEK CLIP-PATH REVEAL -->
-    <section class="pb-32 w-full max-w-[1400px] mx-auto px-6 sm:px-12">
-        <!-- Full Width Image -->
-        <div class="clip-reveal w-full h-[60vh] md:h-[80vh] mb-8 bg-brandBrown">
-            <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1920" alt="Interior Villa" class="w-full h-full object-cover">
+        <div data-curtain-reveal class="aspect-[4/5] overflow-hidden rounded-xl bg-linen md:mt-16">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200" alt="Detail 2" class="gallery-photo w-full h-full object-cover" />
         </div>
-        
-        <!-- 50/50 Split Images -->
-        <div class="grid md:grid-cols-2 gap-8 mb-8">
-            <div class="clip-reveal h-[50vh] md:h-[70vh] bg-brandBrown">
-                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800" alt="Detail 1" class="w-full h-full object-cover">
-            </div>
-            <div class="clip-reveal h-[50vh] md:h-[70vh] bg-brandBrown mt-0 md:mt-24"> <!-- Asymmetric offset -->
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800" alt="Detail 2" class="w-full h-full object-cover">
-            </div>
-        </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- NEXT PROJECT (Massive Footer Link) -->
-    <a href="#" class="group block w-full bg-brandDark text-center py-32 md:py-48 transition-colors hover:bg-brandBrown">
-        <span class="block text-white/50 text-xs uppercase tracking-[0.3em] font-medium mb-6 transition-transform group-hover:-translate-y-2">Next Project</span>
-        <h2 class="text-5xl md:text-8xl font-heading font-light text-white uppercase tracking-wide transition-transform group-hover:scale-105 duration-700">
-            Suara Retreat.
-        </h2>
-    </a>
+  <!-- NEXT PROJECT CURTAIN -->
+  <a href="CT_Home.html" data-theme="dark" class="group block bg-obsidian hover:bg-charcoal transition-colors duration-500 text-travertine py-28 px-6 md:px-12 border-t border-hairlineDark text-center cursor-pointer">
+    <div data-glide-up>
+      <span class="text-xs uppercase tracking-[0.3em] text-sage font-semibold">NEXT CASE STUDY</span>
+      <h2 class="font-display text-6xl sm:text-8xl font-light text-travertine mt-4 transition-transform duration-700 group-hover:scale-105">
+        CT's <span class="italic text-linen">Home.</span>
+      </h2>
+      <p class="text-xs uppercase tracking-[0.25em] text-mutedDark mt-4 mb-10">Seminyak, Bali • Residential Interior • 420 SQM</p>
+      <span class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-travertine/30 group-hover:border-brass group-hover:bg-brass transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.2em]">
+        <span>View Next Project</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+      </span>
+    </div>
+  </a>
 
-    <script>
-        // Lenis Smooth Scroll
-        const lenis = new Lenis({ duration: 1.5, smooth: true });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
-
-        // Navbar Hide/Show
-        let lastScroll = 0;
-        const navbar = document.getElementById('navbar');
-        lenis.on('scroll', (e) => {
-            const currentScroll = e.animatedScroll;
-            if (currentScroll > lastScroll && currentScroll > 100) navbar.classList.add('nav-hidden');
-            else navbar.classList.remove('nav-hidden');
-            lastScroll = currentScroll;
-        });
-
-        // Intersection Observer for Animations (Reveal Up & Clip Path)
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
-
-        document.querySelectorAll('.reveal-up, .clip-reveal').forEach(el => observer.observe(el));
-    </script>
+  <script src="assets/motion.js"></script>
 </body>
 </html>
