@@ -41,10 +41,23 @@
     body { background: #F5EFE4; color: #2C1A0E; }
     .blueprint-grid {
       background-image:
-        linear-gradient(rgba(74, 44, 17, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(74, 44, 17, 0.06) 1px, transparent 1px);
+        linear-gradient(rgba(245, 239, 228, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 239, 228, 0.04) 1px, transparent 1px);
       background-size: 72px 72px;
     }
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+    .hero-scrim {
+      background: linear-gradient(
+        to top,
+        rgba(15, 14, 12, 0.95) 0%,
+        rgba(15, 14, 12, 0.78) 30%,
+        rgba(15, 14, 12, 0.26) 60%,
+        rgba(15, 14, 12, 0.62) 100%
+      );
+    }
+    .hero-text-shadow { text-shadow: 0 4px 28px rgba(0, 0, 0, 0.5); }
     [data-glide-up], [data-curtain-reveal], [data-stagger-item] { opacity: 0; }
     #smart-navbar { background: transparent !important; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
     #smart-navbar.nav-hidden { transform: translateY(-100%); }
@@ -65,6 +78,8 @@
 </head>
 <body class="font-sans antialiased bg-travertine text-teak overflow-x-clip selection:bg-brass selection:text-travertine">
 
+  <div aria-hidden="true" class="film-grain pointer-events-none fixed inset-0 z-[80] opacity-[0.028]"></div>
+
   <!-- DEEP OBSIDIAN SPLIT-REVEAL ARCHITECTURAL SPLASH SCREEN -->
   <div id="split-preloader" class="fixed inset-0 z-[100] flex pointer-events-auto overflow-hidden">
     <div class="split-panel-left flex-1 h-full bg-obsidian blueprint-grid border-r border-travertine/10"></div>
@@ -77,7 +92,7 @@
           <div class="preloader-progress w-full h-full bg-brass origin-left scale-x-0"></div>
         </div>
         <div class="w-56 flex items-center justify-between mt-3 text-[10px] uppercase tracking-[0.28em] text-mutedDark font-medium">
-          <span>SELECTED ARCHIVES</span>
+          <span>19 CLIENT ARCHIVES</span>
           <span id="preloader-counter" class="font-mono text-travertine">00%</span>
         </div>
       </div>
@@ -126,32 +141,32 @@
   <!-- SPOTLIGHT ARCHIVE HERO -->
   <header data-theme="dark" class="relative w-full min-h-[700px] h-[88vh] bg-obsidian text-travertine flex flex-col justify-end overflow-hidden">
     <img id="spotlight-img" src="assets/ct_home/CT_1.png" alt="CT's Home Spotlight" data-parallax-img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500" />
-    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/60 via-obsidian/20 to-obsidian/90 z-10"></div>
+    <div class="hero-scrim absolute inset-0 z-10"></div>
 
     <div class="relative z-20 max-w-[1380px] mx-auto w-full px-6 md:px-12 pb-16 pt-28">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-        <div>
-          <span id="spotlight-idx" class="hero-fade inline-block text-xs font-semibold uppercase tracking-[0.3em] text-sage">HIGHLIGHT ARCHIVE 01 / 03</span>
-          <h1 id="spotlight-title" class="font-display text-6xl sm:text-8xl font-light text-travertine leading-none mt-3">
+        <div class="hero-text-shadow">
+          <span id="spotlight-idx" class="hero-fade inline-block text-xs font-semibold uppercase tracking-[0.3em] text-travertine/90">HIGHLIGHT ARCHIVE 01 / 03</span>
+          <h1 id="spotlight-title" class="font-display text-6xl sm:text-8xl font-normal text-travertine leading-none mt-3">
             <span class="block overflow-hidden"><span class="hero-line-inner block">CT's <span class="italic text-linen">Home.</span></span></span>
           </h1>
-          <div id="spotlight-meta" class="hero-fade flex flex-wrap items-center gap-5 mt-6 text-xs uppercase tracking-[0.2em] text-mutedDark">
+          <div id="spotlight-meta" class="hero-fade flex flex-wrap items-center gap-5 mt-6 text-xs font-medium uppercase tracking-[0.2em] text-travertine/90">
             <span>Seminyak, Bali</span>
-            <span class="w-1 h-1 rounded-full bg-brass"></span>
-            <span>Residential Luxury</span>
-            <span class="w-1 h-1 rounded-full bg-brass"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
+            <span>Residential Interior</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
             <span>420 SQM • 2026</span>
           </div>
         </div>
         <div class="hero-fade flex items-center gap-3">
-          <a id="spotlight-link" href="CT_Home.html" class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-travertine hover:bg-brass hover:text-travertine transition-colors text-obsidian text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
+          <a id="spotlight-link" href="CT_Home.html" data-magnetic class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-travertine hover:bg-brass hover:text-travertine transition-colors text-obsidian text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
             <span>Explore Case Study</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
           </a>
-          <button id="spot-prev" aria-label="Previous highlight" class="w-12 h-12 rounded-full border border-travertine/25 hover:border-brass hover:bg-brass transition-colors flex items-center justify-center text-travertine cursor-pointer">
+          <button id="spot-prev" aria-label="Previous highlight" class="w-12 h-12 rounded-full border border-travertine/30 hover:border-brass hover:bg-brass transition-colors flex items-center justify-center text-travertine cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <button id="spot-next" aria-label="Next highlight" class="w-12 h-12 rounded-full border border-travertine/25 hover:border-brass hover:bg-brass transition-colors flex items-center justify-center text-travertine cursor-pointer">
+          <button id="spot-next" aria-label="Next highlight" class="w-12 h-12 rounded-full border border-travertine/30 hover:border-brass hover:bg-brass transition-colors flex items-center justify-center text-travertine cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
@@ -159,7 +174,7 @@
     </div>
   </header>
 
-  <!-- ARCHIVE FILTER & FULL WORKS GRID -->
+  <!-- ARCHIVE FILTER & ALL 19 REAL CLIENT PROJECTS -->
   <section data-theme="light" class="py-24 px-6 md:px-12 bg-travertine">
     <div class="max-w-[1380px] mx-auto">
       <div data-glide-up class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-hairlineLight mb-14">
@@ -169,156 +184,19 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3" id="archive-filters">
-          <button type="button" data-filter="all" class="filter-pill is-active px-5 py-2.5 rounded-full border border-hairlineLight text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer">All Projects (08)</button>
-          <button type="button" data-filter="residential" class="filter-pill px-5 py-2.5 rounded-full border border-hairlineLight text-mutedLight hover:border-teak text-xs font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer">Residential (04)</button>
-          <button type="button" data-filter="commercial" class="filter-pill px-5 py-2.5 rounded-full border border-hairlineLight text-mutedLight hover:border-teak text-xs font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer">Commercial (02)</button>
-          <button type="button" data-filter="ongoing" class="filter-pill px-5 py-2.5 rounded-full border border-hairlineLight text-mutedLight hover:border-teak text-xs font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer">Ongoing (02)</button>
+          <button type="button" data-filter="all" class="filter-pill is-active px-5 py-2.5 rounded-full border border-hairlineLight text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer">All Projects (19)</button>
+          <button type="button" data-filter="residential" class="filter-pill px-5 py-2.5 rounded-full border border-hairlineLight text-mutedLight hover:border-teak text-xs font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer">Residential (10)</button>
+          <button type="button" data-filter="commercial" class="filter-pill px-5 py-2.5 rounded-full border border-hairlineLight text-mutedLight hover:border-teak text-xs font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer">Commercial &amp; F&amp;B (06)</button>
+          <button type="button" data-filter="beauty" class="filter-pill px-5 py-2.5 rounded-full border border-hairlineLight text-mutedLight hover:border-teak text-xs font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer">Beauty &amp; Wellness (03)</button>
         </div>
       </div>
 
-      <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-20">
-        <!-- 01 -->
-        <a href="CT_Home.html" data-cat="residential" class="archive-item work-card block group cursor-pointer">
-          <div data-curtain-reveal class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
-            <img src="assets/ct_home/CT_1.png" alt="CT's Home" class="w-full h-full object-cover" />
-          </div>
-          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">01 / RESIDENTIAL</span>
-              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">CT's Home</h3>
-            </div>
-            <div class="text-right">
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Seminyak, Bali</p>
-              <p class="text-xs text-mutedLight mt-1">Completed • 2026</p>
-            </div>
-          </div>
-        </a>
-
-        <!-- 02 -->
-        <a href="project_detail.html" data-cat="commercial" class="archive-item work-card md:mt-20 block group cursor-pointer">
-          <div data-curtain-reveal class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
-            <img src="assets/ct_home/CT_3.png" alt="Suara Retreat" class="w-full h-full object-cover" />
-          </div>
-          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">02 / HOSPITALITY</span>
-              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Suara Retreat</h3>
-            </div>
-            <div class="text-right">
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Ubud, Bali</p>
-              <p class="text-xs text-mutedLight mt-1">Completed • 2025</p>
-            </div>
-          </div>
-        </a>
-
-        <!-- 03 -->
-        <a href="project_detail.html" data-cat="residential" class="archive-item work-card block group cursor-pointer">
-          <div data-curtain-reveal class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
-            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1400" alt="Villa Kamala" class="w-full h-full object-cover" />
-          </div>
-          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">03 / RESIDENTIAL</span>
-              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Villa Kamala</h3>
-            </div>
-            <div class="text-right">
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Seminyak, Bali</p>
-              <p class="text-xs text-mutedLight mt-1">Completed • 2024</p>
-            </div>
-          </div>
-        </a>
-
-        <!-- 04 Ongoing -->
-        <a href="project_detail.html" data-cat="ongoing" class="archive-item work-card md:mt-20 block group cursor-pointer">
-          <div data-curtain-reveal class="relative aspect-[4/3] overflow-hidden rounded-xl bg-linen">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200" alt="Grand Pavilion" class="w-full h-full object-cover" />
-            <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-brass text-travertine text-[10px] font-semibold uppercase tracking-[0.22em]">Ongoing Build</span>
-          </div>
-          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass">04 / ONGOING • COMMERCIAL</span>
-              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Grand Pavilion</h3>
-            </div>
-            <div class="text-right">
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Uluwatu, Bali</p>
-              <p class="text-xs text-mutedLight mt-1">Est. 2026</p>
-            </div>
-          </div>
-        </a>
-
-        <!-- 05 -->
-        <a href="CT_Home.html" data-cat="residential" class="archive-item work-card block group cursor-pointer">
-          <div data-curtain-reveal class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
-            <img src="assets/ct_home/CT_2.png" alt="Nusa Dua Estate" class="w-full h-full object-cover" />
-          </div>
-          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">05 / RESIDENTIAL</span>
-              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Nusa Dua Estate</h3>
-            </div>
-            <div class="text-right">
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Nusa Dua, Bali</p>
-              <p class="text-xs text-mutedLight mt-1">Completed • 2025</p>
-            </div>
-          </div>
-        </a>
-
-        <!-- 06 -->
-        <a href="project_detail.html" data-cat="commercial" class="archive-item work-card md:mt-20 block group cursor-pointer">
-          <div data-curtain-reveal class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
-            <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1200" alt="The Canopy" class="w-full h-full object-cover" />
-          </div>
-          <div data-glide-up class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">06 / COMMERCIAL</span>
-              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">The Canopy</h3>
-            </div>
-            <div class="text-right">
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Jimbaran, Bali</p>
-              <p class="text-xs text-mutedLight mt-1">Completed • 2024</p>
-            </div>
-          </div>
-        </a>
-
-        <!-- 07 -->
-        <a href="project_detail.html" data-cat="residential" data-extra="true" class="archive-item hidden work-card block group cursor-pointer">
-          <div class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
-            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" alt="Niyata Residence" class="w-full h-full object-cover" />
-          </div>
-          <div class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">07 / RESIDENTIAL</span>
-              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Niyata Residence</h3>
-            </div>
-            <div class="text-right">
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Pererenan, Bali</p>
-              <p class="text-xs text-mutedLight mt-1">Completed • 2024</p>
-            </div>
-          </div>
-        </a>
-
-        <!-- 08 -->
-        <a href="CT_Home.html" data-cat="ongoing" data-extra="true" class="archive-item hidden work-card md:mt-20 block group cursor-pointer">
-          <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-linen">
-            <img src="assets/ct_home/CT_5.png" alt="Sanur Courtyard" class="w-full h-full object-cover" />
-            <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-brass text-travertine text-[10px] font-semibold uppercase tracking-[0.22em]">Ongoing Build</span>
-          </div>
-          <div class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass">08 / ONGOING • RESIDENTIAL</span>
-              <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">Sanur Courtyard</h3>
-            </div>
-            <div class="text-right">
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">Sanur, Bali</p>
-              <p class="text-xs text-mutedLight mt-1">Est. 2026</p>
-            </div>
-          </div>
-        </a>
-      </div>
+      <!-- Populated dynamically with all 19 real client projects -->
+      <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-20"></div>
 
       <div data-glide-up class="mt-20 pt-10 border-t border-hairlineLight flex justify-center">
-        <button id="load-more-btn" type="button" class="px-9 py-4 rounded-full bg-teak hover:bg-brass transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.22em] cursor-pointer">
-          Load More Archives (02 Remaining)
+        <button id="load-more-btn" data-magnetic type="button" class="px-9 py-4 rounded-full bg-teak hover:bg-brass transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.22em] cursor-pointer">
+          Load More Archives (11 Remaining)
         </button>
       </div>
     </div>
@@ -331,7 +209,7 @@
         <span class="text-xs uppercase tracking-[0.28em] text-sage font-semibold">HAVE A SITE IN MIND?</span>
         <h2 class="font-display text-5xl sm:text-6xl font-light text-travertine mt-2">Start Your <span class="italic text-linen">Project.</span></h2>
       </div>
-      <a href="mailto:info@inspirasitek.com" class="px-8 py-4 rounded-full bg-brass hover:bg-umber transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
+      <a href="mailto:info@inspirasitek.com" data-magnetic class="px-8 py-4 rounded-full bg-brass hover:bg-umber transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
         Contact Studio ↗
       </a>
     </div>
@@ -339,10 +217,105 @@
 
   <script src="assets/motion.js"></script>
   <script>
+    const DUMMY_IMGS = [
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1200'
+    ];
+
+    // All 19 Real Client Projects (CT's Home + 18 Google Drive Folders)
+    const PROJECTS = [
+      { id: 'ct-home', num: '01', name: "CT's Home", cat: 'residential', tag: 'RESIDENTIAL', location: 'Seminyak, Bali', scope: 'Residential Interior', img: 'assets/ct_home/CT_1.png', href: 'CT_Home.html' },
+      { id: 'casa-infinity', num: '02', name: 'Casa Infinity', cat: 'residential', tag: 'RESIDENTIAL VILLA', location: 'Seseh, Bali', scope: 'Luxury Villa', img: DUMMY_IMGS[0], href: 'project_detail.html?project=casa-infinity' },
+      { id: 'ango-hills', num: '03', name: 'Ango Hills', cat: 'residential', tag: 'RESIDENTIAL VILLA', location: 'Ungasan, Bali', scope: 'Hillside Villa', img: DUMMY_IMGS[2], href: 'project_detail.html?project=ango-hills' },
+      { id: 'bigfoot-coffee', num: '04', name: 'Bigfoot Coffee', cat: 'commercial', tag: 'CAFÉ & F&B', location: 'Bali, Indonesia', scope: 'Café Interior', img: DUMMY_IMGS[1], href: 'project_detail.html?project=bigfoot-coffee' },
+      { id: 'yalova-the-label', num: '05', name: 'Yalova The Label', cat: 'commercial', tag: 'BOUTIQUE & RETAIL', location: 'Bali, Indonesia', scope: 'Fashion Boutique', img: DUMMY_IMGS[3], href: 'project_detail.html?project=yalova-the-label' },
+      { id: 'lelly-beauty-salon', num: '06', name: 'Lelly Beauty Salon & Spa', cat: 'beauty', tag: 'BEAUTY & WELLNESS', location: 'Bali, Indonesia', scope: 'Salon & Spa Interior', img: 'assets/ct_home/CT_5.png', href: 'project_detail.html?project=lelly-beauty-salon' },
+      { id: 'mr-andy-toyoda-house', num: '07', name: 'Mr. Andy Toyoda House', cat: 'residential', tag: 'PRIVATE RESIDENCE', location: 'Bali, Indonesia', scope: 'House Architecture', img: DUMMY_IMGS[4], href: 'project_detail.html?project=mr-andy-toyoda-house' },
+      { id: 'ara-beauty-studio', num: '08', name: 'Ara Beauty Studio', cat: 'beauty', tag: 'BEAUTY & WELLNESS', location: 'Bali, Indonesia', scope: 'Beauty Studio Interior', img: DUMMY_IMGS[5], href: 'project_detail.html?project=ara-beauty-studio' },
+      // Loaded on "Load More Archives" or Category Filter
+      { id: 'captain-billiard', num: '09', name: 'Captain Billiard', cat: 'commercial', tag: 'LEISURE & LOUNGE', location: 'Bali, Indonesia', scope: 'Commercial Lounge', img: DUMMY_IMGS[1], href: 'project_detail.html?project=captain-billiard' },
+      { id: 'mr-chris-karangasem', num: '10', name: 'Mr. Chris Residence', cat: 'residential', tag: 'PRIVATE RESIDENCE', location: 'Karangasem, Bali', scope: 'Private Residence', img: DUMMY_IMGS[0], href: 'project_detail.html?project=mr-chris-karangasem' },
+      { id: 'mr-mangku-dur-kintamani', num: '11', name: 'Mr. Mangku Dur Residence', cat: 'residential', tag: 'HIGHLAND RESIDENCE', location: 'Kintamani, Bali', scope: 'Highland House', img: DUMMY_IMGS[2], href: 'project_detail.html?project=mr-mangku-dur-kintamani' },
+      { id: 'nuri-bissa-beauty-salon', num: '12', name: 'Nuri Bissa Beauty Salon', cat: 'beauty', tag: 'BEAUTY & WELLNESS', location: 'Bali, Indonesia', scope: 'Beauty Salon Interior', img: DUMMY_IMGS[5], href: 'project_detail.html?project=nuri-bissa-beauty-salon' },
+      { id: 'mr-teja-kintamani', num: '13', name: 'Mr. Teja Residence', cat: 'residential', tag: 'HIGHLAND RESIDENCE', location: 'Kintamani, Bali', scope: 'Highland Residence', img: DUMMY_IMGS[3], href: 'project_detail.html?project=mr-teja-kintamani' },
+      { id: 'arik-shop-barito', num: '14', name: 'Arik Shop', cat: 'commercial', tag: 'COMMERCIAL RETAIL', location: 'Barito, Bali', scope: 'Retail Interior', img: DUMMY_IMGS[4], href: 'project_detail.html?project=arik-shop-barito' },
+      { id: 'mr-krisna-house', num: '15', name: 'Mr. Krisna House', cat: 'residential', tag: 'PRIVATE RESIDENCE', location: 'Bali, Indonesia', scope: 'House Interior', img: 'assets/ct_home/CT_2.png', href: 'project_detail.html?project=mr-krisna-house' },
+      { id: 'bas-scooter-shop', num: '16', name: 'Bas Scooter Shop', cat: 'commercial', tag: 'SHOWROOM & RETAIL', location: 'Bali, Indonesia', scope: 'Commercial Showroom', img: DUMMY_IMGS[1], href: 'project_detail.html?project=bas-scooter-shop' },
+      { id: 'mrs-olin-house', num: '17', name: 'Mrs. Olin House', cat: 'residential', tag: 'PRIVATE RESIDENCE', location: 'Bali, Indonesia', scope: 'Residential Design', img: 'assets/ct_home/CT_4.png', href: 'project_detail.html?project=mrs-olin-house' },
+      { id: 'uppf-bali', num: '18', name: 'UPPF Bali', cat: 'commercial', tag: 'COMMERCIAL STUDIO', location: 'Bali, Indonesia', scope: 'Commercial Workshop', img: DUMMY_IMGS[3], href: 'project_detail.html?project=uppf-bali' },
+      { id: 'mr-stip-residence', num: '19', name: 'Mr. Stip Residence', cat: 'residential', tag: 'PRIVATE RESIDENCE', location: 'Bali, Indonesia', scope: 'Private Residence', img: DUMMY_IMGS[0], href: 'project_detail.html?project=mr-stip-residence' }
+    ];
+
+    const grid = document.getElementById('archive-grid');
+    const pills = document.querySelectorAll('.filter-pill');
+    const loadBtn = document.getElementById('load-more-btn');
+    let activeFilter = 'all';
+    let expanded = false;
+
+    function renderGrid() {
+      const filtered = PROJECTS.filter((p) => activeFilter === 'all' || p.cat === activeFilter);
+      const visibleList = expanded || activeFilter !== 'all' ? filtered : filtered.slice(0, 8);
+
+      grid.innerHTML = visibleList
+        .map((p, i) => `
+          <a href="${p.href}" class="work-card ${i % 2 === 1 ? 'md:mt-16' : ''} block group cursor-pointer">
+            <div data-velocity-skew class="aspect-[4/3] overflow-hidden rounded-xl bg-linen">
+              <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex items-start justify-between mt-5 pt-4 border-t border-hairlineLight">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sage">${p.num} / ${p.tag}</span>
+                <h3 class="font-display text-3xl text-teak group-hover:text-brass transition-colors mt-1">${p.name}</h3>
+              </div>
+              <div class="text-right">
+                <p class="text-xs font-medium uppercase tracking-[0.18em] text-mutedLight">${p.location}</p>
+                <p class="text-xs text-mutedLight mt-1">${p.scope}</p>
+              </div>
+            </div>
+          </a>
+        `)
+        .join('');
+
+      const remaining = filtered.length - visibleList.length;
+      if (remaining > 0) {
+        loadBtn.style.display = 'inline-flex';
+        loadBtn.textContent = `Load More Archives (${String(remaining).padStart(2, '0')} Remaining)`;
+      } else {
+        loadBtn.style.display = 'none';
+      }
+
+      if (window.gsap) {
+        gsap.fromTo(
+          grid.children,
+          { y: 36, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: 'power3.out' }
+        );
+      }
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }
+
+    renderGrid();
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('is-active'));
+        pill.classList.add('is-active');
+        activeFilter = pill.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    loadBtn.addEventListener('click', () => { expanded = true; renderGrid(); });
+
+    // Spotlight Carousel
     const highlights = [
-      { idx: 'HIGHLIGHT ARCHIVE 01 / 03', title: `CT's <span class="italic text-linen">Home.</span>`, meta: ['Seminyak, Bali', 'Residential Luxury', '420 SQM • 2026'], img: 'assets/ct_home/CT_1.png', href: 'CT_Home.html' },
-      { idx: 'HIGHLIGHT ARCHIVE 02 / 03', title: `Villa <span class="italic text-linen">Kamala.</span>`, meta: ['Seminyak, Bali', 'Private Residence', '450 SQM • 2024'], img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920', href: 'project_detail.html' },
-      { idx: 'HIGHLIGHT ARCHIVE 03 / 03', title: `Suara <span class="italic text-linen">Retreat.</span>`, meta: ['Ubud, Bali', 'Boutique Resort', '680 SQM • 2025'], img: 'assets/ct_home/CT_3.png', href: 'project_detail.html' }
+      { idx: 'HIGHLIGHT ARCHIVE 01 / 03', title: `CT's <span class="italic text-linen">Home.</span>`, meta: ['Seminyak, Bali', 'Residential Interior', '420 SQM • 2026'], img: 'assets/ct_home/CT_1.png', href: 'CT_Home.html' },
+      { idx: 'HIGHLIGHT ARCHIVE 02 / 03', title: `Casa <span class="italic text-linen">Infinity.</span>`, meta: ['Seseh, Bali', 'Residential Villa', 'Luxury Living'], img: DUMMY_IMGS[0], href: 'project_detail.html?project=casa-infinity' },
+      { idx: 'HIGHLIGHT ARCHIVE 03 / 03', title: `Ango <span class="italic text-linen">Hills.</span>`, meta: ['Ungasan, Bali', 'Hillside Villa', 'Architectural Design'], img: DUMMY_IMGS[2], href: 'project_detail.html?project=ango-hills' }
     ];
     let spotIdx = 0;
     const spotImg = document.getElementById('spotlight-img');
@@ -359,41 +332,13 @@
         spotImg.src = h.img;
         spotLabel.textContent = h.idx;
         spotTitle.innerHTML = h.title;
-        spotMeta.innerHTML = `<span>${h.meta[0]}</span><span class="w-1 h-1 rounded-full bg-brass"></span><span>${h.meta[1]}</span><span class="w-1 h-1 rounded-full bg-brass"></span><span>${h.meta[2]}</span>`;
+        spotMeta.innerHTML = `<span>${h.meta[0]}</span><span class="w-1.5 h-1.5 rounded-full bg-brass"></span><span>${h.meta[1]}</span><span class="w-1.5 h-1.5 rounded-full bg-brass"></span><span>${h.meta[2]}</span>`;
         spotLink.href = h.href;
         spotImg.style.opacity = '1';
       }, 200);
     }
     document.getElementById('spot-next').addEventListener('click', () => setSpot(spotIdx + 1));
     document.getElementById('spot-prev').addEventListener('click', () => setSpot(spotIdx - 1));
-
-    let expanded = false;
-    let activeFilter = 'all';
-    const items = document.querySelectorAll('.archive-item');
-    const pills = document.querySelectorAll('.filter-pill');
-    const loadBtn = document.getElementById('load-more-btn');
-
-    function renderGrid() {
-      items.forEach((item) => {
-        const match = activeFilter === 'all' || item.dataset.cat === activeFilter;
-        const isExtra = item.dataset.extra === 'true';
-        const show = match && (expanded || !isExtra || activeFilter !== 'all');
-        item.classList.toggle('hidden', !show);
-      });
-      loadBtn.style.display = expanded || activeFilter !== 'all' ? 'none' : 'inline-flex';
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
-    }
-
-    pills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        pills.forEach((p) => p.classList.remove('is-active'));
-        pill.classList.add('is-active');
-        activeFilter = pill.dataset.filter;
-        renderGrid();
-      });
-    });
-
-    loadBtn.addEventListener('click', () => { expanded = true; renderGrid(); });
   </script>
 </body>
 </html>

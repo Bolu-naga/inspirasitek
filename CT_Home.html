@@ -57,6 +57,16 @@
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .editorial-link:hover::after, .editorial-link.active::after { transform: scaleX(1); transform-origin: left; }
+    .hero-scrim {
+      background: linear-gradient(
+        to top,
+        rgba(15, 14, 12, 0.95) 0%,
+        rgba(15, 14, 12, 0.78) 30%,
+        rgba(15, 14, 12, 0.26) 60%,
+        rgba(15, 14, 12, 0.62) 100%
+      );
+    }
+    .hero-text-shadow { text-shadow: 0 4px 28px rgba(0, 0, 0, 0.5); }
     .gallery-photo { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); cursor: zoom-in; }
     .gallery-photo:hover { transform: scale(1.03); }
   </style>
@@ -128,13 +138,13 @@
   <!-- HERO -->
   <header data-theme="dark" class="relative w-full min-h-[720px] h-[90vh] bg-obsidian text-travertine flex flex-col justify-end overflow-hidden">
     <img src="assets/ct_home/CT_1.png" alt="CT's Home" data-parallax-img class="absolute inset-0 w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/60 via-obsidian/20 to-obsidian/90 z-10"></div>
-    <div class="relative z-20 max-w-[1380px] mx-auto w-full px-6 md:px-12 pb-16 pt-28">
-      <p class="hero-fade text-xs uppercase tracking-[0.28em] text-sage font-semibold mb-4">WORKS / RESIDENTIAL / 01</p>
-      <h1 class="font-display text-6xl sm:text-8xl font-light text-travertine leading-none">
+    <div class="hero-scrim absolute inset-0 z-10"></div>
+    <div class="relative z-20 max-w-[1380px] mx-auto w-full px-6 md:px-12 pb-16 pt-28 hero-text-shadow">
+      <p class="hero-fade text-xs uppercase tracking-[0.28em] text-travertine/90 font-semibold mb-4">WORKS / RESIDENTIAL / 01</p>
+      <h1 class="font-display text-6xl sm:text-8xl font-normal text-travertine leading-none">
         <span class="block overflow-hidden"><span class="hero-line-inner block">CT's <span class="italic text-linen">Home.</span></span></span>
       </h1>
-      <p class="hero-fade text-sm uppercase tracking-[0.25em] text-mutedDark mt-5">Seminyak, Bali • Tropical Sanctuary &amp; Private Residence</p>
+      <p class="hero-fade text-sm font-medium uppercase tracking-[0.25em] text-travertine/90 mt-5">Seminyak, Bali • Tropical Sanctuary &amp; Private Residence</p>
     </div>
   </header>
 
@@ -256,13 +266,13 @@
   </section>
 
   <!-- NEXT PROJECT CURTAIN -->
-  <a href="project_detail.html" data-theme="dark" class="group block bg-obsidian hover:bg-charcoal transition-colors duration-500 text-travertine py-28 px-6 md:px-12 border-t border-hairlineDark text-center cursor-pointer">
+  <a href="project_detail.html?project=casa-infinity" data-theme="dark" class="group block bg-obsidian hover:bg-charcoal transition-colors duration-500 text-travertine py-28 px-6 md:px-12 border-t border-hairlineDark text-center cursor-pointer">
     <div data-glide-up>
       <span class="text-xs uppercase tracking-[0.3em] text-sage font-semibold">NEXT CASE STUDY</span>
       <h2 class="font-display text-6xl sm:text-8xl font-light text-travertine mt-4 transition-transform duration-700 group-hover:scale-105">
-        Villa <span class="italic text-linen">Kamala.</span>
+        Casa <span class="italic text-linen">Infinity.</span>
       </h2>
-      <p class="text-xs uppercase tracking-[0.25em] text-mutedDark mt-4 mb-10">Seminyak, Bali • Private Residence • 450 SQM</p>
+      <p class="text-xs uppercase tracking-[0.25em] text-mutedDark mt-4 mb-10">Seseh, Bali • Residential Villa</p>
       <span class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-travertine/30 group-hover:border-brass group-hover:bg-brass transition-colors text-travertine text-xs font-semibold uppercase tracking-[0.2em]">
         <span>View Next Project</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>

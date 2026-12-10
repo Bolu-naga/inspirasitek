@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Villa Kamala | Inspirasitek Case Study</title>
+  <title>Project Case Study | Inspirasitek</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -41,10 +41,23 @@
     body { background: #F5EFE4; color: #2C1A0E; }
     .blueprint-grid {
       background-image:
-        linear-gradient(rgba(74, 44, 17, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(74, 44, 17, 0.06) 1px, transparent 1px);
+        linear-gradient(rgba(245, 239, 228, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 239, 228, 0.04) 1px, transparent 1px);
       background-size: 72px 72px;
     }
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+    .hero-scrim {
+      background: linear-gradient(
+        to top,
+        rgba(15, 14, 12, 0.95) 0%,
+        rgba(15, 14, 12, 0.78) 30%,
+        rgba(15, 14, 12, 0.26) 60%,
+        rgba(15, 14, 12, 0.62) 100%
+      );
+    }
+    .hero-text-shadow { text-shadow: 0 4px 28px rgba(0, 0, 0, 0.5); }
     [data-glide-up], [data-curtain-reveal], [data-stagger-item] { opacity: 0; }
     #smart-navbar { background: transparent !important; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
     #smart-navbar.nav-hidden { transform: translateY(-100%); }
@@ -64,6 +77,8 @@
 </head>
 <body class="font-sans antialiased bg-travertine text-teak overflow-x-clip selection:bg-brass selection:text-travertine">
 
+  <div aria-hidden="true" class="film-grain pointer-events-none fixed inset-0 z-[80] opacity-[0.028]"></div>
+
   <!-- DEEP OBSIDIAN SPLIT-REVEAL ARCHITECTURAL SPLASH SCREEN -->
   <div id="split-preloader" class="fixed inset-0 z-[100] flex pointer-events-auto overflow-hidden">
     <div class="split-panel-left flex-1 h-full bg-obsidian blueprint-grid border-r border-travertine/10"></div>
@@ -71,12 +86,12 @@
     <div class="preloader-center absolute inset-0 flex flex-col items-center justify-center z-10 px-6">
       <div class="preloader-logo-wrap opacity-0 translate-y-4 flex flex-col items-center">
         <img src="assets/logo_inspirasitek.png" alt="Inspirasitek" class="h-16 md:h-20 w-auto object-contain mb-5" style="filter: brightness(0) invert(1);" />
-        <p class="font-display text-3xl sm:text-4xl tracking-[0.3em] text-travertine font-light uppercase">VILLA KAMALA</p>
+        <p id="splash-project-name" class="font-display text-3xl sm:text-4xl tracking-[0.3em] text-travertine font-light uppercase">CASA INFINITY</p>
         <div class="w-56 h-[1px] bg-travertine/15 mt-6 overflow-hidden">
           <div class="preloader-progress w-full h-full bg-brass origin-left scale-x-0"></div>
         </div>
         <div class="w-56 flex items-center justify-between mt-3 text-[10px] uppercase tracking-[0.28em] text-mutedDark font-medium">
-          <span>SEMINYAK, BALI</span>
+          <span id="splash-project-loc">SESEH, BALI</span>
           <span id="preloader-counter" class="font-mono text-travertine">00%</span>
         </div>
       </div>
@@ -101,14 +116,14 @@
 
   <!-- HERO -->
   <header data-theme="dark" class="relative w-full min-h-[720px] h-[90vh] bg-obsidian text-travertine flex flex-col justify-end overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920" alt="Villa Kamala" data-parallax-img class="absolute inset-0 w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/60 via-obsidian/20 to-obsidian/90 z-10"></div>
-    <div class="relative z-20 max-w-[1380px] mx-auto w-full px-6 md:px-12 pb-16 pt-28">
-      <p class="hero-fade text-xs uppercase tracking-[0.28em] text-sage font-semibold mb-4">WORKS / RESIDENTIAL / 03</p>
-      <h1 class="font-display text-6xl sm:text-8xl font-light text-travertine leading-none">
-        <span class="block overflow-hidden"><span class="hero-line-inner block">Villa <span class="italic text-linen">Kamala.</span></span></span>
+    <img id="detail-hero-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920" alt="Project Hero" data-parallax-img class="absolute inset-0 w-full h-full object-cover" />
+    <div class="hero-scrim absolute inset-0 z-10"></div>
+    <div class="relative z-20 max-w-[1380px] mx-auto w-full px-6 md:px-12 pb-16 pt-28 hero-text-shadow">
+      <p id="detail-eyebrow" class="hero-fade text-xs uppercase tracking-[0.28em] text-travertine/90 font-semibold mb-4">WORKS / RESIDENTIAL VILLA</p>
+      <h1 id="detail-title" class="font-display text-6xl sm:text-8xl font-normal text-travertine leading-none">
+        <span class="block overflow-hidden"><span class="hero-line-inner block">Casa <span class="italic text-linen">Infinity.</span></span></span>
       </h1>
-      <p class="hero-fade text-sm uppercase tracking-[0.25em] text-mutedDark mt-5">Seminyak, Bali • Tropical Modernist Villa</p>
+      <p id="detail-subtitle" class="hero-fade text-sm font-medium uppercase tracking-[0.25em] text-travertine/90 mt-5">Seseh, Bali • Luxury Architectural Living</p>
     </div>
   </header>
 
@@ -116,43 +131,43 @@
   <section data-theme="light" class="bg-linen/60 border-b border-hairlineLight px-6 md:px-12 py-12">
     <div data-stagger-group class="max-w-[1380px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
       <div data-stagger-item>
-        <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Client</p>
-        <p class="font-display text-2xl text-teak mt-1">Private Investor</p>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Project</p>
+        <p id="spec-name" class="font-display text-2xl text-teak mt-1">Casa Infinity</p>
       </div>
       <div data-stagger-item class="md:border-l md:border-hairlineLight md:pl-8">
         <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Category</p>
-        <p class="font-display text-2xl text-teak mt-1">Residential</p>
+        <p id="spec-cat" class="font-display text-2xl text-teak mt-1">Residential Villa</p>
       </div>
       <div data-stagger-item class="md:border-l md:border-hairlineLight md:pl-8">
-        <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Floor Area</p>
-        <p class="font-display text-2xl text-teak mt-1">450 SQM</p>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Location</p>
+        <p id="spec-loc" class="font-display text-2xl text-teak mt-1">Seseh, Bali</p>
       </div>
       <div data-stagger-item class="md:border-l md:border-hairlineLight md:pl-8">
-        <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Year</p>
-        <p class="font-display text-2xl text-teak mt-1">2024</p>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-mutedLight font-semibold">Documentation</p>
+        <p class="font-display text-2xl text-teak mt-1">Preview Photos</p>
       </div>
     </div>
   </section>
 
   <!-- QUOTE DESCRIPTION -->
   <section data-theme="light" class="py-24 px-6 md:px-12 max-w-[1060px] mx-auto text-center">
-    <h2 data-scrub-text class="font-display text-3xl sm:text-5xl font-light text-teak leading-[1.25]">
-      "Villa Kamala is a sanctuary of calm. We designed it to capture the essence of tropical living through a modern, minimalist lens—where boundaries between indoor and outdoor seamlessly dissolve."
+    <h2 id="detail-quote" data-scrub-text class="font-display text-3xl sm:text-5xl font-light text-teak leading-[1.25]">
+      "Designed to capture the essence of tropical living through a modern, minimalist lens—where natural light, honest materials, and tranquil spatial flow dissolve every boundary."
     </h2>
   </section>
 
-  <!-- GALLERY -->
+  <!-- GALLERY (Dummy architectural preview photos until client uploads) -->
   <section data-theme="light" class="pb-24 px-6 md:px-12">
     <div class="max-w-[1380px] mx-auto space-y-10">
       <div data-curtain-reveal class="aspect-[16/9] overflow-hidden rounded-xl bg-linen">
-        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1920" alt="Interior Villa" class="gallery-photo w-full h-full object-cover" />
+        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1920" alt="Interior Preview" class="gallery-photo w-full h-full object-cover" />
       </div>
       <div class="grid md:grid-cols-2 gap-10">
         <div data-curtain-reveal class="aspect-[4/5] overflow-hidden rounded-xl bg-linen">
-          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" alt="Detail 1" class="gallery-photo w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" alt="Exterior Preview" class="gallery-photo w-full h-full object-cover" />
         </div>
         <div data-curtain-reveal class="aspect-[4/5] overflow-hidden rounded-xl bg-linen md:mt-16">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200" alt="Detail 2" class="gallery-photo w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200" alt="Detail Preview" class="gallery-photo w-full h-full object-cover" />
         </div>
       </div>
     </div>
@@ -173,6 +188,41 @@
     </div>
   </a>
 
+  <script>
+    // Populate exact project metadata from ?project=slug BEFORE motion.js runs
+    const PROJECT_MAP = {
+      'casa-infinity': { name: 'Casa Infinity', cat: 'Residential Villa', loc: 'Seseh, Bali', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920' },
+      'ango-hills': { name: 'Ango Hills', cat: 'Residential Villa', loc: 'Ungasan, Bali', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1920' },
+      'bigfoot-coffee': { name: 'Bigfoot Coffee', cat: 'Café & F&B Interior', loc: 'Bali, Indonesia', img: 'https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1920' },
+      'yalova-the-label': { name: 'Yalova The Label', cat: 'Boutique & Retail', loc: 'Bali, Indonesia', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920' },
+      'lelly-beauty-salon': { name: 'Lelly Beauty Salon & Spa', cat: 'Beauty & Wellness', loc: 'Bali, Indonesia', img: 'assets/ct_home/CT_5.png' },
+      'ara-beauty-studio': { name: 'Ara Beauty Studio', cat: 'Beauty & Wellness', loc: 'Bali, Indonesia', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1920' },
+      'nuri-bissa-beauty-salon': { name: 'Nuri Bissa Beauty Salon', cat: 'Beauty & Wellness', loc: 'Bali, Indonesia', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1920' },
+      'mr-andy-toyoda-house': { name: 'Mr. Andy Toyoda House', cat: 'Private Residence', loc: 'Bali, Indonesia', img: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=80&w=1920' },
+      'mr-krisna-house': { name: 'Mr. Krisna House', cat: 'Private Residence', loc: 'Bali, Indonesia', img: 'assets/ct_home/CT_2.png' },
+      'mr-chris-karangasem': { name: 'Mr. Chris Residence', cat: 'Private Residence', loc: 'Karangasem, Bali', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920' },
+      'mr-mangku-dur-kintamani': { name: 'Mr. Mangku Dur Residence', cat: 'Highland Residence', loc: 'Kintamani, Bali', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1920' },
+      'mr-teja-kintamani': { name: 'Mr. Teja Residence', cat: 'Highland Residence', loc: 'Kintamani, Bali', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920' },
+      'mrs-olin-house': { name: 'Mrs. Olin House', cat: 'Private Residence', loc: 'Bali, Indonesia', img: 'assets/ct_home/CT_4.png' },
+      'mr-stip-residence': { name: 'Mr. Stip Residence', cat: 'Private Residence', loc: 'Bali, Indonesia', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920' },
+      'captain-billiard': { name: 'Captain Billiard', cat: 'Leisure & Lounge', loc: 'Bali, Indonesia', img: 'https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1920' },
+      'arik-shop-barito': { name: 'Arik Shop', cat: 'Commercial Retail', loc: 'Barito, Bali', img: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=80&w=1920' },
+      'bas-scooter-shop': { name: 'Bas Scooter Shop', cat: 'Commercial Showroom', loc: 'Bali, Indonesia', img: 'https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=1920' },
+      'uppf-bali': { name: 'UPPF Bali', cat: 'Commercial Studio', loc: 'Bali, Indonesia', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920' }
+    };
+    const slug = new URLSearchParams(window.location.search).get('project');
+    const data = PROJECT_MAP[slug] || PROJECT_MAP['casa-infinity'];
+    document.title = `${data.name} | Inspirasitek`;
+    document.getElementById('splash-project-name').textContent = data.name.toUpperCase();
+    document.getElementById('splash-project-loc').textContent = data.loc.toUpperCase();
+    document.getElementById('detail-hero-img').src = data.img;
+    document.getElementById('detail-eyebrow').textContent = `WORKS / ${data.cat.toUpperCase()}`;
+    document.getElementById('detail-title').innerHTML = `<span class="block overflow-hidden"><span class="hero-line-inner block">${data.name}<span class="italic text-linen">.</span></span></span>`;
+    document.getElementById('detail-subtitle').textContent = `${data.loc} • ${data.cat}`;
+    document.getElementById('spec-name').textContent = data.name;
+    document.getElementById('spec-cat').textContent = data.cat;
+    document.getElementById('spec-loc').textContent = data.loc;
+  </script>
   <script src="assets/motion.js"></script>
 </body>
 </html>
